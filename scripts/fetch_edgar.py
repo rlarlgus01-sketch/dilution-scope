@@ -161,8 +161,31 @@ def fetch_daily_index(d: date, cache_dir: Path) -> str | None:
     try:
         return http_get(url, cp).decode("latin-1", errors="replace")
     except urllib.error.HTTPError as e:
-        if e.code in (403, 404):
+        if e.code == 404:
             return None
+        if e.code == 403:
+            # SEC blocks requests whose User-Agent is not a declared tool with a
+            # real contact address (HTTP 403 "Undeclared Automated Tool").
+            # Never treat that as "no index for this day".
+            body = ""
+            try:
+                raw = e.read()
+                if (e.headers or {}).get("Content-Encoding") == "gzip":
+                    try:
+                        raw = gzip.decompress(raw)
+                    except Exception:  # noqa: BLE001
+                        pass
+                body = raw.decode("utf-8", errors="replace")
+            except Exception:  # noqa: BLE001
+                pass
+            m = re.search(r"<title>([^<]+)", body)
+            reason = m.group(1).strip() if m else body[:200].strip() or e.reason
+            raise RuntimeError(
+                f"SEC EDGAR returned HTTP 403 for {url}: {reason}. "
+                f"Current SEC_USER_AGENT={UA!r}. SEC requires an app name plus a real, "
+                "non-GitHub contact email, e.g. 'DilutionScope/1.0 (name@example.com)' "
+                "— github.io URLs and users.noreply.github.com addresses are rejected."
+            ) from e
         raise
 
 
@@ -1373,6 +1396,14 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     if args.check:
         return check_file(args.check)
+    if "github.io" in UA or "users.noreply.github.com" in UA:
+        print(
+            "WARNING: SEC_USER_AGENT contains a GitHub address (github.io / "
+            "users.noreply.github.com); SEC EDGAR rejects such User-Agents with 403. "
+            "Set SEC_USER_AGENT to 'DilutionScope/1.0 (contact@example.com)' via the "
+            "repository secret.",
+            file=sys.stderr,
+        )
     return run(args.days, args.out, args.cache)
 
 
