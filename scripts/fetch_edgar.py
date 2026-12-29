@@ -188,6 +188,10 @@ def fetch_daily_index(d: date, cache_dir: Path) -> str | None:
             except Exception:  # noqa: BLE001
                 pass
             m = re.search(r"<title>([^<]+)", body)
+            if "Undeclared Automated Tool" not in body:
+                # SEC's CDN answers 403 (S3 AccessDenied) for an index that has
+                # not been published yet (e.g. today's file before ~22:00 ET).
+                return None
             reason = m.group(1).strip() if m else body[:200].strip() or e.reason
             raise RuntimeError(
                 f"SEC EDGAR returned HTTP 403 for {url}: {reason}. "
