@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rlarlgus01-sketch.github.io/dilution-scope/sitemap.xml

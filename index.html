@@ -1,0 +1,1196 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DilutionScope | US Small-Cap Dilution Calculator &amp; Tracker</title>
+<meta name="description" content="Monitor SEC offering filings (S-3, 424B5, 424B3, 8-K) and model stock dilution rates, theoretical share prices, and net proceeds with DilutionScope.">
+<link rel="canonical" href="https://rlarlgus01-sketch.github.io/dilution-scope/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DilutionScope | US Small-Cap Dilution Calculator &amp; Tracker">
+<meta property="og:description" content="Track US small-cap S-3, 424B5, 424B3, Form 144, and 8-K filings and calculate share dilution, post-offering price, and warrant overhang in seconds.">
+<meta property="og:url" content="https://rlarlgus01-sketch.github.io/dilution-scope/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="DilutionScope | US Small-Cap Dilution Calculator &amp; Tracker">
+<meta name="twitter:description" content="Track US small-cap SEC offering filings and model share dilution, post-offering price, and warrant overhang in seconds.">
+<meta name="theme-color" content="#0a1120">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "DilutionScope",
+  "url": "https://rlarlgus01-sketch.github.io/dilution-scope/",
+  "description": "Monitor SEC offering filings (S-3, 424B5, 424B3, 8-K) and model stock dilution rates, theoretical share prices, and net proceeds with DilutionScope.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "SEC EDGAR dilution filing tracker (S-3, 424B5, 424B3, Form 144, 8-K)",
+    "Instant form and ticker filters with filing detail panel",
+    "Interactive share dilution calculator",
+    "Theoretical post-offering price and per-share dilution impact",
+    "Before-vs-after share count SVG chart",
+    "Free daily filings.json download"
+  ]
+}
+</script>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0a1120;
+    --bg2: #0e1729;
+    --panel: #121d33;
+    --panel2: #17243d;
+    --text: #e8eef9;
+    --muted: #a5b4cb;
+    --line: #263651;
+    --accent: #5aa2ff;
+    --accent-ink: #04101f;
+    --good: #34d399;
+    --warn: #fbbf24;
+    --bad: #fb7185;
+    --chip: #1b2a46;
+    --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  }
+  html[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f3f6fb;
+    --bg2: #e9eef7;
+    --panel: #ffffff;
+    --panel2: #f4f7fc;
+    --text: #0d1a31;
+    --muted: #4a5b75;
+    --line: #c9d5e8;
+    --accent: #1d4ed8;
+    --accent-ink: #ffffff;
+    --good: #047857;
+    --warn: #b45309;
+    --bad: #be123c;
+    --chip: #e7eefb;
+    --shadow: 0 8px 24px rgba(15, 30, 60, .12);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); }
+  button { font: inherit; color: inherit; }
+  .wrap { width: min(1120px, 100%); margin: 0 auto; padding: 0 16px; }
+  .skip { position: absolute; left: -9999px; top: 0; background: var(--accent); color: var(--accent-ink); padding: 8px 12px; z-index: 100; }
+  .skip:focus { left: 8px; top: 8px; }
+
+  /* header */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner { display: flex; align-items: center; gap: 12px; min-height: 58px; }
+  .brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--text); min-width: 0; }
+  .brand strong { font-size: 1.18rem; letter-spacing: -.01em; white-space: nowrap; }
+  .brand span { color: var(--muted); font-size: .82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nav { margin-left: auto; display: none; gap: 4px; }
+  .nav a { color: var(--muted); text-decoration: none; font-size: .9rem; padding: 6px 10px; border-radius: 8px; }
+  .nav a:hover, .nav a:focus { color: var(--text); background: var(--chip); }
+  .icon-btn {
+    border: 1px solid var(--line); background: var(--panel); border-radius: 10px;
+    min-width: 42px; min-height: 40px; padding: 0 10px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .icon-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (min-width: 880px) { .nav { display: flex; } }
+
+  .disclaimer-strip {
+    background: var(--bg2); border-bottom: 1px solid var(--line);
+    color: var(--muted); font-size: .78rem; line-height: 1.45;
+  }
+  .disclaimer-strip .wrap { padding: 8px 16px; }
+
+  /* snapshot */
+  .hero { padding: 22px 0 6px; }
+  .hero h1 { margin: 0 0 6px; font-size: clamp(1.5rem, 4.2vw, 2.05rem); letter-spacing: -.02em; line-height: 1.2; }
+  .hero p { margin: 0; color: var(--muted); max-width: 70ch; }
+  .freshness { margin-top: 10px; font-size: .82rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--good); margin-right: 6px; vertical-align: middle; }
+  .kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 16px 0 6px; }
+  @media (min-width: 860px) { .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+  .kpi .k-label { font-size: .76rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .kpi .k-value { font-size: clamp(1.2rem, 3.6vw, 1.55rem); font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .kpi .k-sub { font-size: .78rem; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+
+  /* sections */
+  section.block { padding: 22px 0 4px; }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+  .sec-head h2 { margin: 0; font-size: clamp(1.15rem, 3vw, 1.35rem); letter-spacing: -.01em; }
+  .sec-head .hint { color: var(--muted); font-size: .82rem; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
+
+  /* tracker controls */
+  .controls { padding: 12px; display: grid; gap: 10px; }
+  .search-row { display: flex; gap: 8px; }
+  .search-row input[type="search"] {
+    flex: 1; min-width: 0; background: var(--panel2); border: 1px solid var(--line); color: var(--text);
+    border-radius: 10px; padding: 10px 12px; font-size: 1rem;
+  }
+  .search-row input[type="search"]:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .btn {
+    border: 1px solid var(--line); background: var(--panel2); color: var(--text);
+    border-radius: 10px; padding: 9px 12px; cursor: pointer; font-size: .9rem; white-space: nowrap;
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip-btn {
+    border: 1px solid var(--line); background: var(--chip); color: var(--text);
+    border-radius: 999px; padding: 7px 12px; cursor: pointer; font-size: .86rem; min-height: 36px;
+  }
+  .chip-btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+  .result-line { color: var(--muted); font-size: .82rem; padding: 0 2px; }
+
+  /* table */
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 16px; }
+  table.filings { width: 100%; min-width: 760px; border-collapse: collapse; font-size: .92rem; }
+  table.filings th, table.filings td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  table.filings thead th { font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); background: var(--panel2); position: sticky; top: 0; }
+  table.filings tbody tr { cursor: pointer; }
+  table.filings tbody tr:hover, table.filings tbody tr:focus { background: var(--panel2); outline: none; }
+  table.filings tbody tr:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+  td.c-name, th.c-name { position: sticky; left: 0; background: var(--panel); z-index: 2; min-width: 190px; }
+  thead th.c-name { background: var(--panel2); z-index: 3; }
+  tbody tr:hover td.c-name, tbody tr:focus td.c-name { background: var(--panel2); }
+  .tk { display: block; font-weight: 700; letter-spacing: .01em; }
+  .co { display: block; color: var(--muted); font-size: .78rem; max-width: 230px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .c-date { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .c-size, .c-dil { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .76rem; font-weight: 600; border: 1px solid transparent; white-space: nowrap; }
+  .b-424B5 { background: rgba(90,162,255,.18); color: #9cc6ff; border-color: rgba(90,162,255,.4); }
+  .b-S-3 { background: rgba(52,211,153,.15); color: #7ee8c3; border-color: rgba(52,211,153,.35); }
+  .b-424B3 { background: rgba(251,191,36,.15); color: #fcd34d; border-color: rgba(251,191,36,.35); }
+  .b-144 { background: rgba(167,139,250,.16); color: #c4b5fd; border-color: rgba(167,139,250,.35); }
+  .b-8-K { background: rgba(251,113,133,.15); color: #fda4af; border-color: rgba(251,113,133,.35); }
+  html[data-theme="light"] .b-424B5 { color: #1e40af; }
+  html[data-theme="light"] .b-S-3 { color: #065f46; }
+  html[data-theme="light"] .b-424B3 { color: #92400e; }
+  html[data-theme="light"] .b-144 { color: #5b21b6; }
+  html[data-theme="light"] .b-8-K { color: #9f1239; }
+  .mech { background: var(--chip); color: var(--text); font-weight: 500; }
+  .empty { padding: 26px 14px; text-align: center; color: var(--muted); }
+  .scroll-hint { display: block; color: var(--muted); font-size: .76rem; margin: 6px 2px 0; }
+  @media (min-width: 860px) { .scroll-hint { display: none; } }
+
+  /* calculator */
+  .calc-grid { display: grid; gap: 14px; grid-template-columns: 1fr; padding: 14px; }
+  @media (min-width: 900px) { .calc-grid { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); } }
+  .field { display: grid; gap: 4px; }
+  .field label { font-size: .8rem; color: var(--muted); }
+  .field input, .field select {
+    background: var(--panel2); border: 1px solid var(--line); color: var(--text);
+    border-radius: 10px; padding: 10px 12px; font-size: 1rem; width: 100%; font-variant-numeric: tabular-nums;
+  }
+  .field input:focus, .field select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .toggle button { border: 0; background: var(--panel2); padding: 8px 12px; cursor: pointer; font-size: .86rem; }
+  .toggle button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  .presets { display: flex; flex-wrap: wrap; gap: 8px; }
+  .preset {
+    border: 1px dashed var(--line); background: transparent; color: var(--text);
+    border-radius: 10px; padding: 7px 10px; cursor: pointer; font-size: .82rem; text-align: left;
+  }
+  .preset:hover { border-color: var(--accent); }
+  .preset small { display: block; color: var(--muted); }
+  .out-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  @media (min-width: 640px) { .out-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .out-card { background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+  .out-card .o-label { font-size: .74rem; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; line-height: 1.25; }
+  .out-card .o-val { font-size: 1.25rem; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .out-card .o-sub { font-size: .74rem; color: var(--muted); margin-top: 2px; }
+  .chart-box { margin-top: 12px; background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 8px; }
+  .chart-box svg { width: 100%; height: auto; display: block; }
+  .calc-note { color: var(--muted); font-size: .8rem; line-height: 1.5; margin: 10px 0 0; }
+  .link-btn { background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; text-decoration: underline; font-size: .8rem; }
+
+  /* methodology */
+  .method { padding: 14px; display: grid; gap: 14px; }
+  @media (min-width: 860px) { .method { grid-template-columns: 1fr 1fr; } }
+  .method h3 { margin: 0 0 6px; font-size: 1rem; }
+  .method p, .method li { color: var(--muted); font-size: .88rem; }
+  .method ul { margin: 0; padding-left: 18px; }
+  .formula { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .82rem; overflow-x: auto; color: var(--text); }
+  .related { padding: 14px; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; }
+  .related p { margin: 0; color: var(--muted); font-size: .86rem; }
+
+  footer { margin-top: 28px; border-top: 1px solid var(--line); background: var(--bg2); }
+  footer .wrap { padding: 18px 16px 28px; display: grid; gap: 10px; }
+  footer p { margin: 0; color: var(--muted); font-size: .78rem; line-height: 1.55; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: .82rem; }
+
+  /* detail drawer */
+  .backdrop { position: fixed; inset: 0; background: rgba(2, 6, 16, .62); z-index: 60; display: none; }
+  .backdrop.open { display: block; }
+  .drawer {
+    position: fixed; z-index: 61; background: var(--panel); color: var(--text);
+    border: 1px solid var(--line); box-shadow: var(--shadow);
+    left: 0; right: 0; bottom: 0; max-height: 88vh; border-radius: 18px 18px 0 0;
+    transform: translateY(102%); transition: transform .2s ease; display: flex; flex-direction: column;
+  }
+  .drawer.open { transform: translateY(0); }
+  @media (min-width: 860px) {
+    .drawer { left: auto; top: 0; bottom: 0; width: min(520px, 46vw); max-height: none; border-radius: 18px 0 0 18px; transform: translateX(102%); }
+    .drawer.open { transform: translateX(0); }
+  }
+  .drawer-head { display: flex; align-items: flex-start; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .drawer-head h3 { margin: 0; font-size: 1.1rem; line-height: 1.25; }
+  .drawer-head .sub { color: var(--muted); font-size: .8rem; }
+  .drawer-close { margin-left: auto; border: 1px solid var(--line); background: var(--panel2); border-radius: 10px; min-width: 40px; min-height: 40px; cursor: pointer; }
+  .drawer-body { overflow-y: auto; padding: 14px 16px 22px; display: grid; gap: 12px; }
+  .d-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+  .d-summary { margin: 0; font-size: .95rem; }
+  .d-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .d-metric { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+  .d-metric .m-l { font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
+  .d-metric .m-v { font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .d-metric .m-s { font-size: .72rem; color: var(--muted); }
+  .facts-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  .facts-table th { text-align: left; color: var(--muted); font-weight: 500; width: 44%; padding: 6px 8px 6px 0; vertical-align: top; }
+  .facts-table td { padding: 6px 0; font-variant-numeric: tabular-nums; }
+  .facts-table td.na { color: var(--muted); }
+  .ev { margin: 4px 0 0; color: var(--muted); font-size: .78rem; line-height: 1.45; border-left: 2px solid var(--line); padding-left: 8px; }
+  .ev a { font-size: .74rem; }
+  .d-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .d-actions a.btn { text-decoration: none; display: inline-flex; align-items: center; }
+  .insider-box { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .86rem; }
+  .insider-box dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; margin: 0; }
+  .insider-box dt { color: var(--muted); }
+  .insider-box dd { margin: 0; }
+  .footnote { font-size: .76rem; color: var(--muted); margin: 0; }
+</style>
+</head>
+<body>
+<a class="skip" href="#tracker">Skip to filing tracker</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top" aria-label="DilutionScope home">
+      <strong>DilutionScope</strong>
+      <span>US small-cap SEC dilution tracker &amp; calculator</span>
+    </a>
+    <nav class="nav" aria-label="Page sections">
+      <a href="#tracker">Tracker</a>
+      <a href="#calculator">Calculator</a>
+      <a href="#methodology">Methodology</a>
+    </nav>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch color theme">☾ Theme</button>
+  </div>
+</header>
+
+<div class="disclaimer-strip" role="note">
+  <div class="wrap">Informational and educational filing summary tool only. Not investment, legal, or tax advice. Figures are extracted from SEC EDGAR filings and always link to the source document. Verify before relying on any number.</div>
+</div>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <h1>US Small-Cap SEC Dilution Tracker &amp; Calculator</h1>
+      <p>Factual summaries of recent S-3, 424B5, 424B3, Form 144, and financing 8-K filings from US small-cap issuers, paired with a dilution calculator. Every number is tied to the sentence it came from.</p>
+      <div class="freshness" id="freshness"><span><span class="dot"></span>Loading EDGAR data…</span></div>
+    </div>
+
+    <div class="kpis" id="kpis" aria-label="Snapshot statistics"></div>
+  </div>
+
+  <section class="block" id="tracker" aria-labelledby="tracker-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="tracker-title">SEC Filing Tracker</h2>
+        <span class="hint">Tap a row for the filing detail, evidence quotes, and SEC EDGAR links.</span>
+      </div>
+      <div class="panel controls">
+        <div class="search-row">
+          <input type="search" id="search" placeholder="Search ticker, company, CIK, or accession…" autocomplete="off" aria-label="Search filings by ticker, company, CIK, or accession">
+          <button class="btn" id="reset-filters" type="button">Reset Filters</button>
+        </div>
+        <div class="chips" id="form-chips" role="group" aria-label="Form type filter"></div>
+        <div class="result-line" id="result-line" aria-live="polite"></div>
+      </div>
+      <div class="table-wrap panel" style="margin-top:10px">
+        <table class="filings" id="filing-table">
+          <thead>
+            <tr>
+              <th class="c-name" scope="col">Ticker / Company</th>
+              <th scope="col">Form</th>
+              <th scope="col">Filed</th>
+              <th scope="col">Size</th>
+              <th scope="col">Implied dilution</th>
+              <th scope="col">Offering type / status</th>
+            </tr>
+          </thead>
+          <tbody id="filing-rows"></tbody>
+        </table>
+        <div class="empty" id="empty-state" hidden>No matching filings found. Try clearing your filters or searching another ticker.</div>
+      </div>
+      <span class="scroll-hint">Swipe the table sideways to see all columns →</span>
+    </div>
+  </section>
+
+  <section class="block" id="calculator" aria-labelledby="calc-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="calc-title">Dilution Calculator</h2>
+        <span class="hint">Type any figures, or load the exact numbers from a tracked filing.</span>
+      </div>
+      <div class="panel calc-grid">
+        <form id="calc-form" novalidate>
+          <div class="field" style="margin-bottom:10px">
+            <label id="mode-label">New shares input mode</label>
+            <div class="toggle" role="group" aria-labelledby="mode-label">
+              <button type="button" id="mode-amount" data-mode="amount" aria-pressed="true">Funding amount ($)</button>
+              <button type="button" id="mode-shares" data-mode="shares" aria-pressed="false">New shares</button>
+            </div>
+          </div>
+          <div class="two">
+            <div class="field">
+              <label for="calc-price">Share price ($)</label>
+              <input id="calc-price" inputmode="decimal" type="number" min="0" step="any" placeholder="e.g. 0.75">
+            </div>
+            <div class="field">
+              <label for="calc-shares">Shares outstanding</label>
+              <input id="calc-shares" inputmode="numeric" type="number" min="0" step="1" placeholder="e.g. 6513108">
+            </div>
+          </div>
+          <div class="two" style="margin-top:10px">
+            <div class="field" id="field-amount">
+              <label for="calc-amount">Funding amount ($)</label>
+              <input id="calc-amount" inputmode="decimal" type="number" min="0" step="any" placeholder="e.g. 1623999">
+            </div>
+            <div class="field" id="field-newshares" hidden>
+              <label for="calc-newshares">New shares issued</label>
+              <input id="calc-newshares" inputmode="numeric" type="number" min="0" step="1" placeholder="e.g. 2165332">
+            </div>
+            <div class="field">
+              <label for="calc-discount">Discount to price (%)</label>
+              <input id="calc-discount" inputmode="decimal" type="number" min="0" max="100" step="0.1" value="0">
+            </div>
+          </div>
+          <div class="two" style="margin-top:10px">
+            <div class="field">
+              <label for="calc-fee">Underwriting / placement fee (%)</label>
+              <input id="calc-fee" inputmode="decimal" type="number" min="0" max="100" step="0.1" value="0">
+            </div>
+            <div class="field">
+              <label for="calc-warrants">Warrant shares (optional)</label>
+              <input id="calc-warrants" inputmode="numeric" type="number" min="0" step="1" value="0">
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+            <button class="btn primary" type="submit" id="calc-run">Calculate</button>
+            <button class="btn" type="button" id="reset-inputs">Reset Inputs</button>
+          </div>
+          <p class="calc-note">Inputs are treated as a what-if illustration only. The calculator does not judge whether an offering is good or bad — it only does the arithmetic shown in the methodology below.</p>
+        </form>
+
+        <div>
+          <div class="presets" id="presets" aria-label="Preset examples from the tracker"></div>
+          <div class="out-cards" id="out-cards" style="margin-top:12px" aria-live="polite"></div>
+          <div class="chart-box" id="chart-box" aria-label="Before vs after share count chart"></div>
+          <p class="calc-note" id="calc-basis"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="methodology" aria-labelledby="method-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="method-title">Methodology &amp; Filing Guide</h2>
+        <span class="hint">How the numbers are extracted and calculated.</span>
+      </div>
+      <div class="panel method">
+        <div>
+          <h3>Calculator formulas</h3>
+          <div class="formula">
+            Issue price = Share price × (1 − Discount %)<br>
+            New shares = Funding amount ÷ Issue price<br>
+            Post-offering shares = Shares outstanding + New shares<br>
+            Dilution rate = New shares ÷ Post-offering shares × 100<br>
+            Theoretical post-offering price = (Shares outstanding × Share price + New shares × Issue price) ÷ Post-offering shares<br>
+            Per-share dilution impact = Share price − Theoretical post-offering price<br>
+            Net proceeds = Funding amount × (1 − Fee %)<br>
+            Fully diluted dilution = (New shares + Warrant shares) ÷ (Post-offering shares + Warrant shares) × 100
+          </div>
+          <p style="margin-top:8px">The theoretical post-offering price equals share price × (1 − discount × dilution rate), which is the same figure written another way.</p>
+        </div>
+        <div>
+          <h3>How to read the tracker</h3>
+          <ul>
+            <li><strong>424B5</strong> — prospectus supplement for a specific offering (ATM program, underwritten or registered-direct deal).</li>
+            <li><strong>S-3</strong> — shelf registration statement; it sets a capacity, not a completed sale.</li>
+            <li><strong>424B3</strong> — resale prospectus or supplement; shares registered for selling holders, not necessarily new issuance.</li>
+            <li><strong>Form 144</strong> — an insider's notice of proposed sale, taken from the filing's XML.</li>
+            <li><strong>8-K</strong> — current report covering a securities purchase agreement, convertible note, or other financing.</li>
+            <li><strong>N/A (Not stated in filing)</strong> means the filing text did not state that figure in a form this tool could verify; it is never estimated silently.</li>
+            <li><strong>Implied dilution</strong> appears only when both new shares and shares outstanding are stated. For ATM programs it is computed at the reference price the filing cites.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Data &amp; verification</h3>
+          <p>Filings come from the SEC's public EDGAR endpoints (daily form index, <code>data.sec.gov</code> submissions, <code>efts.sec.gov</code> full-text search). A Python script (<code>scripts/fetch_edgar.py</code>) downloads each document, extracts only figures that appear in a sentence, stores that sentence as evidence, and re-checks every quote against the source text before writing <code>data/filings.json</code>.</p>
+          <p><a href="data/filings.json" download>Download raw filings.json</a></p>
+        </div>
+        <div class="related" style="padding:0">
+          <div>
+            <h3>Related reading</h3>
+            <p>US small-cap movers and market notes: <a href="https://usstocksuptop10.blogspot.com/" target="_blank" rel="noopener">US Stocks Up Top 10</a>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p id="footer-disclaimer">This tool is provided for educational and informational purposes only and does not constitute financial, legal, or investment advice. All figures are estimates and may contain inaccuracies; always verify offering terms directly against official SEC EDGAR filings before making any investment decisions.</p>
+    <p>Data source: U.S. Securities and Exchange Commission (EDGAR). SEC filings are public records; this site is not affiliated with or endorsed by the SEC. Figures are extracted automatically and linked to the original filing.</p>
+    <div class="foot-links">
+      <a href="#tracker">Filing tracker</a>
+      <a href="#calculator">Dilution calculator</a>
+      <a href="#methodology">Methodology</a>
+      <a href="data/filings.json" download>filings.json</a>
+    </div>
+  </div>
+</footer>
+
+<div class="backdrop" id="detail-backdrop" hidden></div>
+<aside class="drawer" id="detail-panel" role="dialog" aria-modal="true" aria-labelledby="detail-title" aria-hidden="true" tabindex="-1">
+  <div class="drawer-head">
+    <div>
+      <h3 id="detail-title">Filing detail</h3>
+      <div class="sub" id="detail-sub"></div>
+    </div>
+    <button class="drawer-close" id="detail-close" type="button" aria-label="Close filing detail">✕</button>
+  </div>
+  <div class="drawer-body" id="detail-body"></div>
+</aside>
+
+<noscript>
+  <div class="wrap" style="padding:20px 16px;color:var(--text)">DilutionScope needs JavaScript to render the filing tracker and calculator. The raw data is available at <a href="data/filings.json">data/filings.json</a>.</div>
+</noscript>
+
+<script id="dc-core">
+/* DilutionScope core — pure functions only (no DOM). Shared by the page and the Node-free Python/dukpy test harness. */
+(function (global) {
+  'use strict';
+
+  var FORMS = ['424B5', 'S-3', '424B3', '144', '8-K'];
+  var FORM_ORDER = { '424B5': 1, 'S-3': 2, '424B3': 3, '144': 4, '8-K': 5 };
+  var FORM_CHIPS = [
+    { key: 'ALL', label: 'All Filings' },
+    { key: '424B5', label: '424B5' },
+    { key: 'S-3', label: 'S-3' },
+    { key: '424B3', label: '424B3' },
+    { key: '144', label: 'Form 144' },
+    { key: '8-K', label: '8-K' }
+  ];
+
+  var FACT_META = [
+    ['shares_offered', 'Shares offered', 'shares'],
+    ['price_per_share', 'Offering price / share', 'price'],
+    ['offering_amount_usd', 'Gross offering amount', 'usd'],
+    ['net_proceeds_usd', 'Net proceeds (stated)', 'usd'],
+    ['concurrent_shares', 'Concurrent offering shares', 'shares'],
+    ['warrant_shares', 'Warrant shares', 'shares'],
+    ['warrant_exercise_price', 'Warrant exercise price', 'price'],
+    ['convertible_shares', 'Preferred conversion shares', 'shares'],
+    ['shelf_amount_usd', 'Shelf capacity', 'usd'],
+    ['atm_amount_usd', 'ATM sub-limit', 'usd'],
+    ['resale_shares', 'Shares registered (resale / total)', 'shares'],
+    ['prefunded_warrant_shares', 'Pre-funded warrant shares', 'shares'],
+    ['post_offering_shares_stated', 'Post-offering shares (stated)', 'shares'],
+    ['shares_outstanding', 'Shares outstanding', 'shares'],
+    ['shares_outstanding_asof', 'Shares outstanding as of', 'date'],
+    ['reference_price_usd', 'Reference price (last sale)', 'price'],
+    ['insider_shares_to_sell', 'Shares proposed for sale', 'shares'],
+    ['insider_agg_market_value_usd', 'Aggregate market value (Form 144)', 'usd']
+  ];
+  var CORE_NA_KEYS = ['shares_offered', 'price_per_share', 'offering_amount_usd', 'shares_outstanding'];
+
+  function isFiniteNum(v) { return typeof v === 'number' && isFinite(v); }
+
+  function toNum(v) {
+    if (v === null || v === undefined) return NaN;
+    if (typeof v === 'number') return v;
+    var s = String(v).replace(/[,\s$%]/g, '');
+    if (s === '' || s === '-' || s === '.') return NaN;
+    return Number(s);
+  }
+
+  function clampPct(v) {
+    var x = toNum(v);
+    if (!isFinite(x)) return 0;
+    return Math.max(0, Math.min(100, x));
+  }
+
+  function computeDilution(inp) {
+    inp = inp || {};
+    var price = toNum(inp.price);
+    var S = toNum(inp.sharesOut);
+    var discount = clampPct(inp.discountPct);
+    var fee = clampPct(inp.feePct);
+    var W = toNum(inp.warrants);
+    if (!isFinite(W) || W < 0) W = 0;
+    var d = discount / 100;
+    var hasPrice = isFinite(price) && price > 0;
+    var N = NaN, gross = NaN;
+
+    if (inp.mode === 'shares') {
+      N = toNum(inp.newShares);
+      if (isFinite(N) && N >= 0 && hasPrice) gross = N * price * (1 - d);
+    } else {
+      var A = toNum(inp.amount);
+      if (isFinite(A) && A >= 0 && hasPrice && (1 - d) > 0) { N = A / (price * (1 - d)); gross = A; }
+    }
+
+    var out = {
+      mode: inp.mode === 'shares' ? 'shares' : 'amount',
+      sharesOut: isFinite(S) ? S : null,
+      newShares: null, issuePrice: null, postShares: null, dilutionPct: null,
+      postPrice: null, perShareImpact: null, grossProceeds: null, netProceeds: null,
+      mktCapBefore: null, mktCapChange: null, fullyDilutedShares: null, fullyDilutedPct: null,
+      warrants: W, discountPct: discount, feePct: fee, valid: false
+    };
+
+    if (hasPrice) out.issuePrice = price * (1 - d);
+    if (isFinite(N) && N >= 0) out.newShares = N;
+    if (isFinite(S) && out.newShares !== null) {
+      out.postShares = S + out.newShares;
+      out.dilutionPct = out.postShares > 0 ? out.newShares / out.postShares * 100 : null;
+    }
+    if (hasPrice && isFinite(S) && out.newShares !== null && out.postShares !== null && out.postShares > 0) {
+      out.postPrice = (S * price + out.newShares * out.issuePrice) / out.postShares;
+      out.perShareImpact = price - out.postPrice;
+      out.mktCapBefore = price * S;
+    }
+    if (isFinite(gross)) {
+      out.grossProceeds = gross;
+      out.netProceeds = gross * (1 - fee / 100);
+      out.mktCapChange = gross;
+    }
+    if (out.postShares !== null) {
+      out.fullyDilutedShares = out.postShares + W;
+      out.fullyDilutedPct = W > 0 ? (out.newShares + W) / out.fullyDilutedShares * 100 : null;
+    }
+    out.valid = out.newShares !== null || out.dilutionPct !== null;
+    return out;
+  }
+
+  function withCommas(intStr) {
+    return intStr.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  function fmtInt(n) {
+    if (!isFiniteNum(n)) return '—';
+    var neg = n < 0; var s = Math.round(Math.abs(n)).toString();
+    return (neg ? '-' : '') + withCommas(s);
+  }
+
+  function fmtCompact(n) {
+    if (!isFiniteNum(n)) return '—';
+    var a = Math.abs(n);
+    if (a >= 1e9) return (n / 1e9).toFixed(2) + 'B';
+    if (a >= 1e6) return (n / 1e6).toFixed(2) + 'M';
+    if (a >= 1e4) return (n / 1e3).toFixed(1) + 'K';
+    return fmtInt(n);
+  }
+
+  function fmtUSD(v) {
+    if (!isFiniteNum(v)) return '—';
+    var a = Math.abs(v);
+    if (a >= 1e9) return '$' + (v / 1e9).toFixed(2) + 'B';
+    if (a >= 1e6) return '$' + (v / 1e6).toFixed(2) + 'M';
+    if (a >= 1e4) return '$' + withCommas(Math.round(v).toString());
+    return fmtMoney(v);
+  }
+
+  function fmtMoney(v) {
+    if (!isFiniteNum(v)) return '—';
+    if (Math.abs(v) >= 1000) {
+      var rounded = Math.round(v * 100) / 100;
+      var parts = rounded.toFixed(2).split('.');
+      return '$' + withCommas(parts[0]) + (parts[1] === '00' ? '' : '.' + parts[1].replace(/0+$/, ''));
+    }
+    return '$' + (Math.round(v * 10000) / 10000);
+  }
+
+  function fmtPrice(p) {
+    if (!isFiniteNum(p)) return '—';
+    return '$' + (Math.round(p * 10000) / 10000);
+  }
+
+  function fmtPct(v) {
+    if (!isFiniteNum(v)) return '—';
+    return v.toFixed(1) + '%';
+  }
+
+  function escapeHtml(s) {
+    if (s === null || s === undefined) return '';
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function formLabel(form) { return form === '144' ? 'Form 144' : form; }
+
+  function formatFact(key, value) {
+    var meta = null;
+    for (var i = 0; i < FACT_META.length; i++) { if (FACT_META[i][0] === key) { meta = FACT_META[i]; break; } }
+    var kind = meta ? meta[2] : 'text';
+    if (value === null || value === undefined) return 'N/A (Not stated in filing)';
+    if (kind === 'usd') return fmtMoney(value);
+    if (kind === 'price') return fmtPrice(value);
+    if (kind === 'shares') return fmtInt(value);
+    return String(value);
+  }
+
+  function sizeLabel(f) {
+    var x = f.facts || {};
+    var m = f.metrics || {};
+    if (f.form === 'S-3') return isFiniteNum(x.shelf_amount_usd) ? fmtUSD(x.shelf_amount_usd) : '—';
+    if (f.form === '424B3') return isFiniteNum(x.resale_shares) ? fmtCompact(x.resale_shares) + ' sh' : '—';
+    if (f.form === '144') return isFiniteNum(x.insider_agg_market_value_usd) ? fmtUSD(x.insider_agg_market_value_usd) : '—';
+    if (isFiniteNum(x.offering_amount_usd)) return fmtUSD(x.offering_amount_usd);
+    if (isFiniteNum(m.implied_gross_usd)) return '≈' + fmtUSD(m.implied_gross_usd);
+    if (isFiniteNum(x.price_per_share) && isFiniteNum(x.shares_offered)) return '≈' + fmtUSD(x.price_per_share * x.shares_offered);
+    return '—';
+  }
+
+  function dilutionCell(f) {
+    var m = f.metrics || {};
+    if (!isFiniteNum(m.dilution_pct)) return '—';
+    var suffix = m.dilution_basis ? '*' : '';
+    return fmtPct(m.dilution_pct) + suffix;
+  }
+
+  function dilutionTooltip(f) {
+    var m = f.metrics || {};
+    if (!isFiniteNum(m.dilution_pct)) return 'Not stated in filing';
+    return 'New shares ÷ post-offering shares' + (m.dilution_basis ? ' (' + m.dilution_basis + ')' : '');
+  }
+
+  function filterFilings(filings, opts) {
+    opts = opts || {};
+    var q = (opts.query || '').trim().toLowerCase();
+    var form = opts.form || 'ALL';
+    var out = [];
+    for (var i = 0; i < filings.length; i++) {
+      var f = filings[i];
+      if (form !== 'ALL' && f.form !== form) continue;
+      if (q) {
+        var hay = [f.ticker, f.company, String(f.cik), f.accession, f.form, f.mechanism, f.status, f.summary].join(' ').toLowerCase();
+        if (hay.indexOf(q) === -1) continue;
+      }
+      out.push(f);
+    }
+    out.sort(function (a, b) {
+      if (a.filed !== b.filed) return a.filed < b.filed ? 1 : -1;
+      if (a.form !== b.form) return (FORM_ORDER[a.form] || 9) - (FORM_ORDER[b.form] || 9);
+      return (a.ticker || '') < (b.ticker || '') ? -1 : 1;
+    });
+    return out;
+  }
+
+  function renderRow(f, idx) {
+    var cls = 'badge b-' + String(f.form).replace(/[^A-Za-z0-9-]/g, '');
+    return '<tr tabindex="0" data-idx="' + idx + '" aria-label="View details for ' + escapeHtml(f.ticker) + '">' +
+      '<td class="c-name"><span class="tk">' + escapeHtml(f.ticker) + '</span><span class="co">' + escapeHtml(f.company) + '</span></td>' +
+      '<td><span class="' + cls + '">' + escapeHtml(formLabel(f.form)) + '</span></td>' +
+      '<td class="c-date">' + escapeHtml(f.filed) + '</td>' +
+      '<td class="c-size">' + escapeHtml(sizeLabel(f)) + '</td>' +
+      '<td class="c-dil" title="' + escapeHtml(dilutionTooltip(f)) + '"><strong>' + escapeHtml(dilutionCell(f)) + '</strong></td>' +
+      '<td><span class="badge mech">' + escapeHtml(f.status || f.mechanism) + '</span></td>' +
+      '</tr>';
+  }
+
+  function metricCards(f) {
+    var m = f.metrics || {};
+    var cards = [];
+    if (isFiniteNum(m.dilution_pct)) cards.push({ l: 'Implied dilution', v: fmtPct(m.dilution_pct), s: m.dilution_basis || 'new shares ÷ post-offering shares' });
+    if (isFiniteNum(m.post_offering_shares)) cards.push({ l: 'Post-offering shares', v: fmtCompact(m.post_offering_shares), s: 'stated inputs' });
+    if (isFiniteNum(m.fully_diluted_pct)) cards.push({ l: 'Fully diluted', v: fmtPct(m.fully_diluted_pct), s: 'incl. warrant shares' });
+    if (isFiniteNum(m.overhang_pct)) cards.push({ l: 'Registered shares vs. outstanding', v: fmtPct(m.overhang_pct), s: 'resale ÷ shares outstanding' });
+    if (isFiniteNum(m.implied_shares_at_reference)) cards.push({ l: 'Implied shares at reference price', v: fmtCompact(m.implied_shares_at_reference), s: 'offering amount ÷ reference price' });
+    if (isFiniteNum(m.implied_gross_usd)) cards.push({ l: 'Implied gross proceeds', v: fmtUSD(m.implied_gross_usd), s: 'shares × offering price' });
+    return cards;
+  }
+
+  function renderDetail(f) {
+    var x = f.facts || {};
+    var ev = f.evidence || {};
+    var html = '';
+    html += '<div class="d-badges">';
+    html += '<span class="badge b-' + String(f.form).replace(/[^A-Za-z0-9-]/g, '') + '">' + escapeHtml(formLabel(f.form)) + '</span>';
+    html += '<span class="badge mech">' + escapeHtml(f.status || f.mechanism) + '</span>';
+    var tags = f.tags || [];
+    for (var t = 0; t < tags.length; t++) html += '<span class="badge mech">' + escapeHtml(tags[t]) + '</span>';
+    html += '</div>';
+    html += '<p class="d-summary">' + escapeHtml(f.summary || '') + '</p>';
+
+    var cards = metricCards(f);
+    if (cards.length) {
+      html += '<div class="d-metrics">';
+      for (var c = 0; c < cards.length; c++) {
+        html += '<div class="d-metric"><div class="m-l">' + escapeHtml(cards[c].l) + '</div><div class="m-v">' + escapeHtml(cards[c].v) + '</div><div class="m-s">' + escapeHtml(cards[c].s) + '</div></div>';
+      }
+      html += '</div>';
+    }
+
+    html += '<table class="facts-table"><tbody>';
+    var shown = {};
+    for (var i = 0; i < FACT_META.length; i++) {
+      var key = FACT_META[i][0], label = FACT_META[i][1];
+      var val = x[key];
+      if (val === null || val === undefined) continue;
+      shown[key] = true;
+      html += '<tr><th scope="row">' + escapeHtml(label) + '</th><td>' + escapeHtml(formatFact(key, val)) + '</td></tr>';
+      if (ev[key] && ev[key].quote) {
+        html += '<tr><td colspan="2"><p class="ev">Filing quote: “' + escapeHtml(ev[key].quote) + '” <a href="' + escapeHtml(ev[key].source || f.links.edgar) + '" target="_blank" rel="noopener">source ↗</a></p></td></tr>';
+      }
+    }
+    for (var k = 0; k < CORE_NA_KEYS.length; k++) {
+      var nk = CORE_NA_KEYS[k];
+      if (!shown[nk]) {
+        var nl = nk;
+        for (var j = 0; j < FACT_META.length; j++) if (FACT_META[j][0] === nk) nl = FACT_META[j][1];
+        html += '<tr><th scope="row">' + escapeHtml(nl) + '</th><td class="na">N/A (Not stated in filing)</td></tr>';
+      }
+    }
+    html += '</tbody></table>';
+
+    if (f.insider) {
+      var ins = f.insider;
+      html += '<div class="insider-box"><dl>' +
+        '<dt>Reporting person</dt><dd>' + escapeHtml(ins.name || '—') + '</dd>' +
+        '<dt>Relationship</dt><dd>' + escapeHtml(ins.relationship || '—') + '</dd>' +
+        '<dt>Approx. sale date</dt><dd>' + escapeHtml(ins.approx_sale_date || '—') + '</dd>' +
+        '<dt>Broker</dt><dd>' + escapeHtml(ins.broker || '—') + '</dd>' +
+        '<dt>Class</dt><dd>' + escapeHtml(ins.class || '—') + '</dd>' +
+        '</dl></div>';
+    }
+
+    html += '<div class="d-actions">' +
+      '<a class="btn primary" href="' + escapeHtml(f.links.edgar) + '" target="_blank" rel="noopener">View on SEC EDGAR ↗</a>' +
+      '<a class="btn" href="' + escapeHtml(f.links.index) + '" target="_blank" rel="noopener">Filing index ↗</a>' +
+      '<button class="btn" type="button" data-action="load" data-idx="' + escapeHtml(f.accession) + '">Load into Calculator</button>' +
+      '</div>';
+    html += '<p class="footnote">Form ' + escapeHtml(f.form) + ' · CIK ' + escapeHtml(String(f.cik)) + ' · Accession ' + escapeHtml(f.accession) + ' · Filed ' + escapeHtml(f.filed) + ' · Source: SEC EDGAR</p>';
+    return html;
+  }
+
+  function prefillFromFiling(f) {
+    var x = f.facts || {};
+    var m = f.metrics || {};
+    var price = isFiniteNum(x.price_per_share) ? x.price_per_share : (isFiniteNum(x.reference_price_usd) ? x.reference_price_usd : null);
+    var shares = isFiniteNum(x.shares_outstanding) ? x.shares_outstanding : null;
+    var discount = 0;
+    if (isFiniteNum(x.price_per_share) && isFiniteNum(x.reference_price_usd) && x.reference_price_usd > 0 && x.price_per_share < x.reference_price_usd) {
+      discount = Math.round((1 - x.price_per_share / x.reference_price_usd) * 1000) / 10;
+    }
+    var out = { price: price, sharesOut: shares, mode: 'amount', amount: null, newShares: null, discountPct: discount, feePct: 0, warrants: 0 };
+    if (isFiniteNum(x.warrant_shares)) out.warrants = x.warrant_shares;
+    if (isFiniteNum(x.shares_offered)) {
+      out.mode = 'shares';
+      out.newShares = x.shares_offered + (isFiniteNum(x.concurrent_shares) ? x.concurrent_shares : 0);
+      out.amount = isFiniteNum(x.offering_amount_usd) ? x.offering_amount_usd : (isFiniteNum(m.implied_gross_usd) ? m.implied_gross_usd : null);
+    } else if (isFiniteNum(x.offering_amount_usd)) {
+      out.mode = 'amount';
+      out.amount = x.offering_amount_usd;
+    } else if (isFiniteNum(m.implied_gross_usd)) {
+      out.mode = 'amount';
+      out.amount = m.implied_gross_usd;
+    } else if (isFiniteNum(x.prefunded_warrant_shares)) {
+      out.mode = 'shares';
+      out.newShares = x.prefunded_warrant_shares;
+    } else if (isFiniteNum(x.resale_shares)) {
+      out.mode = 'shares';
+      out.newShares = x.resale_shares;
+    }
+    return out;
+  }
+
+  function presetCandidates(filings) {
+    var out = [];
+    for (var i = 0; i < filings.length; i++) {
+      var f = filings[i];
+      if (f.form === '144') continue;
+      var p = prefillFromFiling(f);
+      if (p.price && p.sharesOut && (p.newShares || p.amount)) out.push(f);
+      if (out.length >= 4) break;
+    }
+    return out;
+  }
+
+  function renderKPI(filings) {
+    var total = filings.length, byForm = {}, offerTotal = 0, offerCount = 0, shelfTotal = 0, shelfCount = 0, dilMin = null, dilMax = null, maxTk = '', minTk = '';
+    for (var i = 0; i < filings.length; i++) {
+      var f = filings[i];
+      byForm[f.form] = (byForm[f.form] || 0) + 1;
+      var m = f.metrics || {}, x = f.facts || {};
+      if (f.form === '424B5' || f.form === '8-K') {
+        var amt = isFiniteNum(x.offering_amount_usd) ? x.offering_amount_usd : (isFiniteNum(m.implied_gross_usd) ? m.implied_gross_usd : null);
+        if (amt) { offerTotal += amt; offerCount++; }
+      }
+      if (f.form === 'S-3' && isFiniteNum(x.shelf_amount_usd)) { shelfTotal += x.shelf_amount_usd; shelfCount++; }
+      if (isFiniteNum(m.dilution_pct)) {
+        if (dilMin === null || m.dilution_pct < dilMin) { dilMin = m.dilution_pct; minTk = f.ticker; }
+        if (dilMax === null || m.dilution_pct > dilMax) { dilMax = m.dilution_pct; maxTk = f.ticker; }
+      }
+    }
+    var breakdown = [];
+    for (var k = 0; k < FORMS.length; k++) { if (byForm[FORMS[k]]) breakdown.push(formLabel(FORMS[k]) + ' ×' + byForm[FORMS[k]]); }
+    return [
+      { label: 'Filings tracked', value: String(total), sub: breakdown.join(' · ') },
+      { label: 'Offering size (stated / implied)', value: fmtUSD(offerTotal), sub: offerCount + ' offerings · 424B5 + 8-K' },
+      { label: 'Shelf capacity', value: fmtUSD(shelfTotal), sub: shelfCount + ' S-3 shelf registrations' },
+      { label: 'Implied dilution range', value: (dilMin === null ? '—' : fmtPct(dilMin) + ' – ' + fmtPct(dilMax)), sub: dilMin === null ? '' : minTk + ' (low) · ' + maxTk + ' (high)' }
+    ];
+  }
+
+  function chartData(res) {
+    var bars = [];
+    if (isFiniteNum(res.sharesOut) && isFiniteNum(res.postShares)) {
+      bars.push({ label: 'Before offering', value: res.sharesOut });
+      bars.push({ label: 'After offering', value: res.postShares });
+      if (isFiniteNum(res.fullyDilutedShares) && res.fullyDilutedShares > res.postShares) bars.push({ label: 'Fully diluted', value: res.fullyDilutedShares });
+    }
+    return bars;
+  }
+
+  function renderChart(res) {
+    var bars = chartData(res);
+    if (!bars.length) return '<p class="calc-note">Enter a share price and shares outstanding to see the before / after chart.</p>';
+    var max = 0, i;
+    for (i = 0; i < bars.length; i++) if (bars[i].value > max) max = bars[i].value;
+    if (max <= 0) max = 1;
+    var W = 560, rowH = 46, top = 14, left = 150, barMax = 300;
+    var H = top * 2 + rowH * bars.length;
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Before versus after share count chart">';
+    for (i = 0; i < bars.length; i++) {
+      var y = top + i * rowH;
+      var w = Math.max(2, Math.round(barMax * bars[i].value / max));
+      var fill = i === 0 ? 'var(--muted)' : (i === 1 ? 'var(--accent)' : 'var(--warn)');
+      s += '<text x="0" y="' + (y + 19) + '" font-size="13" fill="var(--text)">' + escapeHtml(bars[i].label) + '</text>';
+      s += '<rect x="' + left + '" y="' + (y + 4) + '" width="' + w + '" height="22" rx="5" fill="' + fill + '"></rect>';
+      s += '<text x="' + (left + w + 8) + '" y="' + (y + 20) + '" font-size="13" font-weight="700" fill="var(--text)">' + escapeHtml(fmtCompact(bars[i].value)) + '</text>';
+    }
+    s += '</svg>';
+    return s;
+  }
+
+  function buildOutputCards(res) {
+    var cards = [];
+    cards.push({ label: 'New Shares Issued', value: isFiniteNum(res.newShares) ? fmtCompact(res.newShares) : '—', sub: isFiniteNum(res.newShares) ? fmtInt(Math.round(res.newShares)) + ' sh' : 'enter an amount and price' });
+    cards.push({ label: 'Total Post-Offering Shares', value: isFiniteNum(res.postShares) ? fmtCompact(res.postShares) : '—', sub: isFiniteNum(res.sharesOut) ? 'from ' + fmtCompact(res.sharesOut) + ' sh' : '' });
+    cards.push({ label: 'Dilution Rate (%)', value: isFiniteNum(res.dilutionPct) ? res.dilutionPct.toFixed(1) + '%' : '—', sub: 'new shares ÷ post-offering shares' });
+    cards.push({ label: 'Theoretical Post-Dilution Price', value: isFiniteNum(res.postPrice) ? fmtPrice(res.postPrice) : '—', sub: isFiniteNum(res.issuePrice) ? 'issue price ' + fmtPrice(res.issuePrice) : '' });
+    cards.push({ label: 'Per-Share Dilution Impact', value: isFiniteNum(res.perShareImpact) ? fmtPrice(res.perShareImpact) : '—', sub: 'share price − theoretical price' });
+    cards.push({ label: 'Net Proceeds (Est. Mkt Cap Change)', value: isFiniteNum(res.netProceeds) ? fmtUSD(res.netProceeds) : (isFiniteNum(res.grossProceeds) ? fmtUSD(res.grossProceeds) : '—'), sub: isFiniteNum(res.grossProceeds) ? 'gross ' + fmtUSD(res.grossProceeds) : '' });
+    if (isFiniteNum(res.fullyDilutedPct) && res.fullyDilutedPct !== null) cards.push({ label: 'Fully Diluted Dilution (%)', value: res.fullyDilutedPct.toFixed(1) + '%', sub: fmtCompact(res.fullyDilutedShares) + ' sh incl. warrants' });
+    return cards;
+  }
+
+  function renderOutputCards(res) {
+    var cards = buildOutputCards(res);
+    var s = '';
+    for (var i = 0; i < cards.length; i++) {
+      s += '<div class="out-card"><div class="o-label">' + escapeHtml(cards[i].label) + '</div><div class="o-val">' + escapeHtml(cards[i].value) + '</div><div class="o-sub">' + escapeHtml(cards[i].sub) + '</div></div>';
+    }
+    return s;
+  }
+
+  var api = {
+    FORMS: FORMS,
+    FORM_CHIPS: FORM_CHIPS,
+    FACT_META: FACT_META,
+    toNum: toNum,
+    computeDilution: computeDilution,
+    fmtInt: fmtInt,
+    fmtCompact: fmtCompact,
+    fmtUSD: fmtUSD,
+    fmtMoney: fmtMoney,
+    fmtPrice: fmtPrice,
+    fmtPct: fmtPct,
+    escapeHtml: escapeHtml,
+    formLabel: formLabel,
+    formatFact: formatFact,
+    sizeLabel: sizeLabel,
+    dilutionCell: dilutionCell,
+    filterFilings: filterFilings,
+    renderRow: renderRow,
+    renderDetail: renderDetail,
+    renderKPI: renderKPI,
+    prefillFromFiling: prefillFromFiling,
+    presetCandidates: presetCandidates,
+    chartData: chartData,
+    renderChart: renderChart,
+    buildOutputCards: buildOutputCards,
+    renderOutputCards: renderOutputCards
+  };
+
+  global.DilutionCore = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : this);
+</script>
+
+<script id="dc-app">
+/* DilutionScope app — DOM wiring. All math lives in DilutionCore above. */
+(function () {
+  'use strict';
+  var C = window.DilutionCore;
+  var state = { filings: [], meta: null, query: '', form: 'ALL', mode: 'amount', active: null };
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  function setTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    try { localStorage.setItem('ds-theme', theme); } catch (e) {}
+    var btn = $('theme-toggle');
+    if (btn) btn.textContent = theme === 'dark' ? '☀ Light' : '☾ Dark';
+  }
+
+  function initTheme() {
+    var t = null;
+    try { t = localStorage.getItem('ds-theme'); } catch (e) {}
+    if (!t) {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+    }
+    setTheme(t);
+  }
+
+  function renderChips() {
+    var host = $('form-chips');
+    var html = '';
+    for (var i = 0; i < C.FORM_CHIPS.length; i++) {
+      var ch = C.FORM_CHIPS[i];
+      html += '<button type="button" class="chip-btn" data-form="' + ch.key + '" aria-pressed="' + (state.form === ch.key) + '">' + C.escapeHtml(ch.label) + '</button>';
+    }
+    host.innerHTML = html;
+  }
+
+  function renderFreshness() {
+    var el = $('freshness');
+    if (!state.meta) { el.textContent = 'EDGAR data unavailable.'; return; }
+    var w = state.meta.window || {};
+    var counts = state.meta.counts_by_form || {};
+    var parts = [];
+    for (var k in counts) if (counts[k]) parts.push(C.formLabel(k) + ' ×' + counts[k]);
+    el.innerHTML = '<span><span class="dot"></span>EDGAR window ' + C.escapeHtml(w.start) + ' → ' + C.escapeHtml(w.end) + '</span>' +
+      '<span>Updated ' + C.escapeHtml(state.meta.generated_at) + '</span>' +
+      '<span>' + state.filings.length + ' filings · ' + C.escapeHtml(parts.join(' · ')) + '</span>';
+  }
+
+  function renderKPIs() {
+    var cards = C.renderKPI(state.filings);
+    var html = '';
+    for (var i = 0; i < cards.length; i++) {
+      html += '<div class="kpi"><div class="k-label">' + C.escapeHtml(cards[i].label) + '</div><div class="k-value">' + C.escapeHtml(cards[i].value) + '</div><div class="k-sub">' + C.escapeHtml(cards[i].sub) + '</div></div>';
+    }
+    $('kpis').innerHTML = html;
+  }
+
+  function renderTable() {
+    var list = C.filterFilings(state.filings, { query: state.query, form: state.form });
+    var rows = '';
+    for (var i = 0; i < list.length; i++) rows += C.renderRow(list[i], i);
+    $('filing-rows').innerHTML = rows;
+    $('empty-state').hidden = list.length !== 0;
+    $('filing-table').style.display = list.length ? '' : 'none';
+    $('result-line').textContent = 'Showing ' + list.length + ' of ' + state.filings.length + ' filings' + (state.form !== 'ALL' ? ' · form ' + C.formLabel(state.form) : '') + (state.query ? ' · search “' + state.query + '”' : '');
+    state.visible = list;
+  }
+
+  function openDetail(filing) {
+    state.active = filing;
+    $('detail-title').textContent = filing.ticker + ' — ' + filing.company;
+    $('detail-sub').textContent = C.formLabel(filing.form) + ' · filed ' + filing.filed + ' · ' + (filing.status || filing.mechanism);
+    $('detail-body').innerHTML = C.renderDetail(filing);
+    $('detail-backdrop').hidden = false;
+    $('detail-backdrop').classList.add('open');
+    $('detail-panel').classList.add('open');
+    $('detail-panel').setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    var closeBtn = $('detail-close');
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeDetail() {
+    $('detail-backdrop').classList.remove('open');
+    $('detail-backdrop').hidden = true;
+    $('detail-panel').classList.remove('open');
+    $('detail-panel').setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    state.active = null;
+  }
+
+  /* calculator */
+  function readCalcInputs() {
+    return {
+      price: $('calc-price').value,
+      sharesOut: $('calc-shares').value,
+      mode: state.mode,
+      amount: $('calc-amount').value,
+      newShares: $('calc-newshares').value,
+      discountPct: $('calc-discount').value,
+      feePct: $('calc-fee').value,
+      warrants: $('calc-warrants').value
+    };
+  }
+
+  function runCalc() {
+    var res = C.computeDilution(readCalcInputs());
+    $('out-cards').innerHTML = C.renderOutputCards(res);
+    $('chart-box').innerHTML = C.renderChart(res);
+    var basis = '';
+    if (res.dilutionPct !== null) {
+      basis = 'Dilution = ' + C.fmtCompact(res.newShares) + ' new shares ÷ ' + C.fmtCompact(res.postShares) + ' post-offering shares = ' + res.dilutionPct.toFixed(1) + '%.';
+      if (res.fullyDilutedPct !== null) basis += ' Fully diluted (incl. ' + C.fmtCompact(res.warrants) + ' warrant shares) = ' + res.fullyDilutedPct.toFixed(1) + '%.';
+    }
+    $('calc-basis').textContent = basis;
+  }
+
+  function setMode(mode) {
+    state.mode = mode;
+    $('mode-amount').setAttribute('aria-pressed', mode === 'amount');
+    $('mode-shares').setAttribute('aria-pressed', mode === 'shares');
+    $('field-amount').hidden = mode !== 'amount';
+    $('field-newshares').hidden = mode !== 'shares';
+    runCalc();
+  }
+
+  function applyPrefill(p) {
+    $('calc-price').value = p.price === null || p.price === undefined ? '' : p.price;
+    $('calc-shares').value = p.sharesOut === null || p.sharesOut === undefined ? '' : p.sharesOut;
+    $('calc-amount').value = p.amount === null || p.amount === undefined ? '' : p.amount;
+    $('calc-newshares').value = p.newShares === null || p.newShares === undefined ? '' : p.newShares;
+    $('calc-discount').value = p.discountPct || 0;
+    $('calc-fee').value = p.feePct || 0;
+    $('calc-warrants').value = p.warrants || 0;
+    setMode(p.mode === 'shares' ? 'shares' : 'amount');
+    runCalc();
+  }
+
+  function renderPresets() {
+    var picks = C.presetCandidates(state.filings);
+    var html = '';
+    for (var i = 0; i < picks.length; i++) {
+      var f = picks[i];
+      html += '<button type="button" class="preset" data-preset="' + C.escapeHtml(f.accession) + '">' + C.escapeHtml(f.ticker) + ' · ' + C.escapeHtml(C.formLabel(f.form)) + '<small>' + C.escapeHtml(C.sizeLabel(f)) + ' · ' + C.escapeHtml(f.status || '') + '</small></button>';
+    }
+    $('presets').innerHTML = html ? '<span class="calc-note" style="flex-basis:100%;margin:0 0 2px">Presets from tracked filings:</span>' + html : '';
+  }
+
+  function resetInputs() {
+    $('calc-price').value = ''; $('calc-shares').value = ''; $('calc-amount').value = ''; $('calc-newshares').value = '';
+    $('calc-discount').value = 0; $('calc-fee').value = 0; $('calc-warrants').value = 0;
+    setMode('amount');
+  }
+
+  function bind() {
+    $('theme-toggle').addEventListener('click', function () {
+      var cur = document.documentElement.getAttribute('data-theme');
+      setTheme(cur === 'dark' ? 'light' : 'dark');
+    });
+
+    $('search').addEventListener('input', function (e) { state.query = e.target.value; renderTable(); });
+    $('reset-filters').addEventListener('click', function () {
+      state.query = ''; state.form = 'ALL'; $('search').value = ''; renderChips(); renderTable();
+    });
+    $('form-chips').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button[data-form]') : null;
+      if (!b) return;
+      state.form = b.getAttribute('data-form');
+      renderChips(); renderTable();
+    });
+
+    $('filing-rows').addEventListener('click', function (e) {
+      var tr = e.target.closest ? e.target.closest('tr[data-idx]') : null;
+      if (!tr) return;
+      var idx = Number(tr.getAttribute('data-idx'));
+      if (state.visible && state.visible[idx]) openDetail(state.visible[idx]);
+    });
+    $('filing-rows').addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var tr = e.target.closest ? e.target.closest('tr[data-idx]') : null;
+      if (!tr) return;
+      e.preventDefault();
+      var idx = Number(tr.getAttribute('data-idx'));
+      if (state.visible && state.visible[idx]) openDetail(state.visible[idx]);
+    });
+
+    $('detail-close').addEventListener('click', closeDetail);
+    $('detail-backdrop').addEventListener('click', closeDetail);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDetail(); });
+    $('detail-body').addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('button[data-action="load"]') : null;
+      if (!btn) return;
+      var acc = btn.getAttribute('data-idx');
+      var f = null;
+      for (var i = 0; i < state.filings.length; i++) if (state.filings[i].accession === acc) f = state.filings[i];
+      if (f) {
+        applyPrefill(C.prefillFromFiling(f));
+        closeDetail();
+        var target = $('calculator');
+        if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+
+    $('calc-form').addEventListener('submit', function (e) { e.preventDefault(); runCalc(); });
+    ['calc-price', 'calc-shares', 'calc-amount', 'calc-newshares', 'calc-discount', 'calc-fee', 'calc-warrants'].forEach(function (id) {
+      $(id).addEventListener('input', runCalc);
+    });
+    $('mode-amount').addEventListener('click', function () { setMode('amount'); });
+    $('mode-shares').addEventListener('click', function () { setMode('shares'); });
+    $('reset-inputs').addEventListener('click', resetInputs);
+    $('presets').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button[data-preset]') : null;
+      if (!b) return;
+      var acc = b.getAttribute('data-preset');
+      for (var i = 0; i < state.filings.length; i++) {
+        if (state.filings[i].accession === acc) { applyPrefill(C.prefillFromFiling(state.filings[i])); break; }
+      }
+    });
+  }
+
+  function loadData() {
+    return fetch('data/filings.json', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (data) {
+        state.meta = data.meta || {};
+        state.filings = data.filings || [];
+        renderFreshness(); renderKPIs(); renderTable(); renderPresets(); runCalc();
+      })
+      .catch(function (err) {
+        var el = $('freshness');
+        el.innerHTML = '<span>Could not load <code>data/filings.json</code> (' + C.escapeHtml(String(err && err.message || err)) + '). Serve this folder over HTTP — for example <code>python3 -m http.server</code> — and reload.</span>';
+        $('kpis').innerHTML = '';
+        $('result-line').textContent = 'No data loaded.';
+      });
+  }
+
+  function boot() {
+    initTheme();
+    renderChips();
+    bind();
+    runCalc();
+    loadData();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+</body>
+</html>

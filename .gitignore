@@ -1,0 +1,11 @@
+# Heavy working caches / research artifacts — never published
+.cache/
+research/
+scratch/
+__pycache__/
+*.pyc
+preview-live.png
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
