@@ -59,10 +59,19 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_OUT = ROOT / "data" / "filings.json"
 DEFAULT_CACHE = ROOT / ".cache" / "edgar"
 
-UA = os.environ.get(
-    "SEC_USER_AGENT",
-    "DilutionScope/1.0 (https://rlarlgus01-sketch.github.io/dilution-scope/; rlarlgus01-sketch@users.noreply.github.com)",
+_DEFAULT_UA = (
+    "DilutionScope/1.0 (https://rlarlgus01-sketch.github.io/dilution-scope/; rlarlgus01-sketch@users.noreply.github.com)"
 )
+_RAW_UA = os.environ.get("SEC_USER_AGENT") or _DEFAULT_UA
+
+
+def _sanitize_ua(value: str) -> str:
+    """Header values must be single-line latin-1 text (no CR/LF, no Hangul)."""
+    collapsed = re.sub(r"\s+", " ", value).strip()
+    return "".join(ch for ch in collapsed if ord(ch) <= 255).strip()
+
+
+UA = _sanitize_ua(_RAW_UA) or _DEFAULT_UA
 
 FORMS = ["424B5", "S-3", "424B3", "144", "8-K"]
 DEFAULT_QUOTAS = {"424B5": 7, "S-3": 3, "424B3": 3, "144": 3, "8-K": 4}
@@ -1396,6 +1405,11 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     if args.check:
         return check_file(args.check)
+    if _RAW_UA != UA:
+        print(
+            "NOTE: normalized SEC_USER_AGENT (whitespace/newlines or non-Latin-1 characters were removed).",
+            file=sys.stderr,
+        )
     if "github.io" in UA or "users.noreply.github.com" in UA:
         print(
             "WARNING: SEC_USER_AGENT contains a GitHub address (github.io / "
