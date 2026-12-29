@@ -1,0 +1,45 @@
+name: update-edgar
+
+on:
+  schedule:
+    - cron: "0 7 * * 2-6"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-edgar
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch SEC EDGAR filings
+        env:
+          SEC_USER_AGENT: "DilutionScope/1.0 (https://rlarlgus01-sketch.github.io/dilution-scope/; rlarlgus01-sketch@users.noreply.github.com)"
+        run: |
+          python3 scripts/fetch_edgar.py --days 7 --out data/filings.json
+          python3 scripts/fetch_edgar.py --check data/filings.json
+
+      - name: Commit data/filings.json if changed
+        run: |
+          git config user.name "dilutionscope-bot"
+          git config user.email "rlarlgus01-sketch@users.noreply.github.com"
+          git add data/filings.json
+          if git diff --cached --quiet; then
+            echo "data/filings.json unchanged — skipping commit"
+          else
+            git commit -m "data: refresh SEC EDGAR filings $(date -u +%F)"
+            git push
+          fi
