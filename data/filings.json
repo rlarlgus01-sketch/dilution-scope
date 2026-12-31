@@ -1,16 +1,16 @@
 {
  "meta": {
-  "generated_at": "2026-12-30T08:01:51Z",
+  "generated_at": "2026-12-31T08:05:43Z",
   "generated_by": "scripts/fetch_edgar.py",
   "source": "U.S. SEC EDGAR (www.sec.gov daily index, data.sec.gov, efts.sec.gov)",
   "window": {
-   "start": "2026-12-22",
-   "end": "2026-12-28"
+   "start": "2026-12-24",
+   "end": "2026-12-30"
   },
-  "count": 20,
+  "count": 19,
   "counts_by_form": {
    "424B5": 7,
-   "S-3": 3,
+   "S-3": 2,
    "424B3": 3,
    "144": 3,
    "8-K": 4
@@ -19,6 +19,440 @@
   "about": "Factual summary of SEC filings for information and education only. Figures are extracted only when stated in the filing; 'null' means not stated."
  },
  "filings": [
+  {
+   "form": "S-3",
+   "mechanism": "Shelf Registration",
+   "tags": [
+    "Shelf"
+   ],
+   "facts": {},
+   "evidence": {},
+   "links": {
+    "edgar": "https://www.sec.gov/Archives/edgar/data/1173204/000119312526515385/cnvs-20261230.htm",
+    "index": "https://www.sec.gov/Archives/edgar/data/1173204/000119312526515385/0001193125-26-515385-index.htm"
+   },
+   "company_from_filing": null,
+   "company": "Cineverse Corp.",
+   "ticker": "CNVS",
+   "accession": "0001193125-26-515385",
+   "cik": 1173204,
+   "filed": "2026-12-30",
+   "form_name": "Shelf registration statement",
+   "source": "SEC EDGAR",
+   "metrics": {},
+   "summary": "Key figures are not stated in the filing extract; see the EDGAR source for details.",
+   "status": "Shelf registration"
+  },
+  {
+   "form": "8-K",
+   "mechanism": "Securities Purchase Agreement",
+   "tags": [
+    "Convertible",
+    "Warrants",
+    "Private Placement"
+   ],
+   "facts": {
+    "warrant_shares": 1000000,
+    "warrant_exercise_price": 0.01
+   },
+   "evidence": {
+    "warrant_shares": {
+     "quote": "At the Tenth Closing, the Company is obligated to issue Placement Agent Warrants to purchase up to 1,000,000 shares of Common Stock, representing 10% of the 10,000,000 shares of Common Stock issuable upon conversion of the Preferred Shares sold at the Tenth Closing, having terms substantially similar to the Warrants.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1854275/000109690626002098/zcar-20261221_8k.htm"
+    },
+    "warrant_exercise_price": {
+     "quote": "The Warrants have an exercise price of $0.01 per share of Common Stock, as adjusted from the initial exercise price of $0.0625 per share of Common Stock pursuant to the price-reset provisions described above, subject to further adjust",
+     "source": "https://www.sec.gov/Archives/edgar/data/1854275/000109690626002098/zcar-20261221_8k.htm"
+    }
+   },
+   "links": {
+    "edgar": "https://www.sec.gov/Archives/edgar/data/1854275/000109690626002098/zcar-20261221_8k.htm",
+    "index": "https://www.sec.gov/Archives/edgar/data/1854275/000109690626002098/0001096906-26-002098-index.htm"
+   },
+   "company_from_filing": null,
+   "company": "Zoomcar Holdings, Inc.",
+   "ticker": "ZCAR",
+   "accession": "0001096906-26-002098",
+   "cik": 1854275,
+   "filed": "2026-12-30",
+   "form_name": "Current report (financing)",
+   "source": "SEC EDGAR",
+   "metrics": {},
+   "summary": "Warrants for 1.00M shares at $0.01.",
+   "status": "Securities Purchase Agreement"
+  },
+  {
+   "form": "8-K",
+   "mechanism": "Securities Purchase Agreement",
+   "tags": [
+    "Warrants"
+   ],
+   "facts": {
+    "shares_offered": 2500000,
+    "price_per_share": 0.8,
+    "offering_amount_usd": 2000000.0
+   },
+   "evidence": {
+    "shares_offered": {
+     "quote": "ers”), pursuant to which the Company agreed to issue and sell to the Purchasers, and the Purchasers agreed to purchase from the Company, an aggregate of 2,500,000 shares (the “Shares”) of the Company’s common stock, par value $0.0001 per share (the “Common Stock”), at a purchase price of $0.80 per share, for aggregate gross proceeds to the Company of $2,000,000 (the “Offering”).",
+     "source": "https://www.sec.gov/Archives/edgar/data/1546296/000143774926040865/ipdn20261228_8k.htm"
+    },
+    "price_per_share": {
+     "quote": "pany, an aggregate of 2,500,000 shares (the “Shares”) of the Company’s common stock, par value $0.0001 per share (the “Common Stock”), at a purchase price of $0.80 per share, for aggregate gross proceeds to the Company of $2,000,000 (the “Offering”).",
+     "source": "https://www.sec.gov/Archives/edgar/data/1546296/000143774926040865/ipdn20261228_8k.htm"
+    },
+    "offering_amount_usd": {
+     "quote": "(the “Shares”) of the Company’s common stock, par value $0.0001 per share (the “Common Stock”), at a purchase price of $0.80 per share, for aggregate gross proceeds to the Company of $2,000,000 (the “Offering”).",
+     "source": "https://www.sec.gov/Archives/edgar/data/1546296/000143774926040865/ipdn20261228_8k.htm"
+    }
+   },
+   "links": {
+    "edgar": "https://www.sec.gov/Archives/edgar/data/1546296/000143774926040865/ipdn20261228_8k.htm",
+    "index": "https://www.sec.gov/Archives/edgar/data/1546296/000143774926040865/0001437749-26-040865-index.htm"
+   },
+   "company_from_filing": null,
+   "company": "Professional Diversity Network, Inc.",
+   "ticker": "IPDN",
+   "accession": "0001437749-26-040865",
+   "cik": 1546296,
+   "filed": "2026-12-30",
+   "form_name": "Current report (financing)",
+   "source": "SEC EDGAR",
+   "metrics": {},
+   "summary": "2.50M shares; at $0.80 per share; gross $2.00M.",
+   "status": "Securities Purchase Agreement"
+  },
+  {
+   "form": "8-K",
+   "mechanism": "Securities Purchase Agreement",
+   "tags": [
+    "Warrants",
+    "Private Placement"
+   ],
+   "facts": {
+    "shares_offered": 55000,
+    "price_per_share": 9.6,
+    "offering_amount_usd": 528000.0,
+    "warrant_exercise_price": 9.6
+   },
+   "evidence": {
+    "shares_offered": {
+     "quote": "Pursuant to the SPA, the Company confirmed the issuance and sale to the Purchaser, in a private placement, of an aggregate of 55,000 shares of the Company’s common stock, par value $0.0001 per share (the “Common Stock”), at a purchase price of $9.60 per share, for total gross proceeds of $528,000.00.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1838163/000149315226058700/form8-k.htm"
+    },
+    "price_per_share": {
+     "quote": "Pursuant to the SPA, the Company confirmed the issuance and sale to the Purchaser, in a private placement, of an aggregate of 55,000 shares of the Company’s common stock, par value $0.0001 per share (the “Common Stock”), at a purchase price of $9.60 per share, for total gross proceeds of $528,000.00.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1838163/000149315226058700/form8-k.htm"
+    },
+    "offering_amount_usd": {
+     "quote": "0 shares of the Company’s common stock, par value $0.0001 per share (the “Common Stock”), at a purchase price of $9.60 per share, for total gross proceeds of $528,000.00. The Company has previously received the full Subscription Amount.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1838163/000149315226058700/form8-k.htm"
+    },
+    "warrant_exercise_price": {
+     "quote": "In connection with the issuance, the Company issued to the Purchaser common warrants (the “Common Warrants”) to purchase 55,000 shares of Common Stock at an exercise price of $9.60 per share, with a term of one (1) year from the date of issuance.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1838163/000149315226058700/form8-k.htm"
+    }
+   },
+   "links": {
+    "edgar": "https://www.sec.gov/Archives/edgar/data/1838163/000149315226058700/form8-k.htm",
+    "index": "https://www.sec.gov/Archives/edgar/data/1838163/000149315226058700/0001493152-26-058700-index.htm"
+   },
+   "company_from_filing": null,
+   "company": "Brand Engagement Network Inc.",
+   "ticker": "BNAI",
+   "accession": "0001493152-26-058700",
+   "cik": 1838163,
+   "filed": "2026-12-30",
+   "form_name": "Current report (financing)",
+   "source": "SEC EDGAR",
+   "metrics": {},
+   "summary": "55,000 shares; at $9.60 per share; gross $528,000.",
+   "status": "Securities Purchase Agreement"
+  },
+  {
+   "form": "424B5",
+   "mechanism": "ATM",
+   "tags": [
+    "ATM"
+   ],
+   "facts": {
+    "offering_amount_usd": 100000000.0,
+    "reference_price_usd": 1.37,
+    "shares_outstanding": 187306884,
+    "shares_outstanding_asof": "2026-09-30"
+   },
+   "evidence": {
+    "offering_amount_usd": {
+     "quote": "In accordance with the terms of the Sales Agreement, we may offer and sell shares of our common stock, having an aggregate offering price of up to $100,000,000 from time to time on or after the date of this prospectus supplement through Jefferies, acting as our sales agent.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1055726/000119312526515242/d214070d424b5.htm"
+    },
+    "reference_price_usd": {
+     "quote": "Our common stock is listed on the Nasdaq Capital Market under the symbol “INO.” The last official closing price of our common stock on the Nasdaq Capital Market on December 29, 2026 was $1.37 per share.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1055726/000119312526515242/d214070d424b5.htm"
+    },
+    "shares_outstanding": {
+     "quote": "Pro forma net tangible book value per share represents the amount of our total tangible assets less total liabilities, divided by the 187,306,884 shares of our common stock outstanding as of September 30, 2026, after giving effect to (i) the issuance and sale of 69,461,520 shares of our common stock and pre-funded warrants to purchase 12,681,337 shares of common stock, at an exercise pr",
+     "source": "https://www.sec.gov/Archives/edgar/data/1055726/000119312526515242/d214070d424b5.htm"
+    }
+   },
+   "links": {
+    "edgar": "https://www.sec.gov/Archives/edgar/data/1055726/000119312526515242/d214070d424b5.htm",
+    "index": "https://www.sec.gov/Archives/edgar/data/1055726/000119312526515242/0001193125-26-515242-index.htm"
+   },
+   "company_from_filing": null,
+   "company": "INOVIO PHARMACEUTICALS, INC.",
+   "ticker": "INO",
+   "accession": "0001193125-26-515242",
+   "cik": 1055726,
+   "filed": "2026-12-30",
+   "form_name": "Prospectus supplement (offering)",
+   "source": "SEC EDGAR",
+   "metrics": {
+    "implied_shares_at_reference": 72992701,
+    "post_offering_shares": 260299585,
+    "dilution_pct": 28.0,
+    "dilution_basis": "implied at stated reference price"
+   },
+   "summary": "At-the-market program for up to $100.00M; reference price $1.37; 187.31M shares outstanding.",
+   "status": "ATM · takedown"
+  },
+  {
+   "form": "424B5",
+   "mechanism": "ATM",
+   "tags": [
+    "ATM"
+   ],
+   "facts": {
+    "offering_amount_usd": 8600000.0,
+    "reference_price_usd": 0.48
+   },
+   "evidence": {
+    "offering_amount_usd": {
+     "quote": "333-284387 PROSPECTUS SUPPLEMENT (To Prospectus dated December 18, 2025) Ordinary Shares having an aggregate offering price of up to $8,600,000 ABITS GROUP INC We have entered into an ATM Sales Agreement, dated December 29, 2026, or the Sales Agreement, with Dawson James Securities, Inc., or Dawson James or the Sales Agen",
+     "source": "https://www.sec.gov/Archives/edgar/data/1864055/000149315226058860/form424b5.htm"
+    },
+    "reference_price_usd": {
+     "quote": "On December 29, 2026, the last reported sale price of our ordinary shares on Nasdaq was $0.48 per share.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1864055/000149315226058860/form424b5.htm"
+    }
+   },
+   "links": {
+    "edgar": "https://www.sec.gov/Archives/edgar/data/1864055/000149315226058860/form424b5.htm",
+    "index": "https://www.sec.gov/Archives/edgar/data/1864055/000149315226058860/0001493152-26-058860-index.htm"
+   },
+   "company_from_filing": null,
+   "company": "Abits Group Inc",
+   "ticker": "ABTS",
+   "accession": "0001493152-26-058860",
+   "cik": 1864055,
+   "filed": "2026-12-30",
+   "form_name": "Prospectus supplement (offering)",
+   "source": "SEC EDGAR",
+   "metrics": {
+    "implied_shares_at_reference": 17916667
+   },
+   "summary": "At-the-market program for up to $8.60M; reference price $0.48.",
+   "status": "ATM · takedown"
+  },
+  {
+   "form": "424B3",
+   "mechanism": "Resale Registration",
+   "tags": [
+    "Resale"
+   ],
+   "facts": {
+    "resale_shares": 41781566,
+    "shares_outstanding": 20275991,
+    "shares_outstanding_asof": "2026-09-30"
+   },
+   "evidence": {
+    "resale_shares": {
+     "quote": "Up to 41,781,566 Shares of Common Stock Offered by the Selling Stockholder This prospectus supplement updates and supplements the information contained in the prospectus dated December 15, 2025 (as may be supplemented or amended from time to time, the “Prospectus”), which forms part of our registration statement on Form S-1 (File No.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1471727/000149315226058839/form424b3.htm"
+    },
+    "shares_outstanding": {
+     "quote": "4.27 | | | $ | 6.60 | | Third Quarter | | $ | 11.97 | | | $ | 5.44 | | Fourth Quarter | | $ | 5.44 | | | $ | 1.35 | Holders of Common Stock As of September 30, 2026, we had 20,275,991 shares of our common stock issued and outstanding, with 363 record holders of our common stock.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1471727/000149315226058839/form424b3.htm"
+    }
+   },
+   "links": {
+    "edgar": "https://www.sec.gov/Archives/edgar/data/1471727/000149315226058839/form424b3.htm",
+    "index": "https://www.sec.gov/Archives/edgar/data/1471727/000149315226058839/0001493152-26-058839-index.htm"
+   },
+   "company_from_filing": null,
+   "company": "SRX Global Inc.",
+   "ticker": "SRXH",
+   "accession": "0001493152-26-058839",
+   "cik": 1471727,
+   "filed": "2026-12-30",
+   "form_name": "Resale prospectus / supplement",
+   "source": "SEC EDGAR",
+   "metrics": {
+    "overhang_pct": 206.1
+   },
+   "summary": "41.78M shares registered; 20.28M shares outstanding.",
+   "status": "Resale Registration"
+  },
+  {
+   "form": "424B3",
+   "mechanism": "Resale Registration",
+   "tags": [
+    "Resale"
+   ],
+   "facts": {
+    "resale_shares": 3125752,
+    "shares_outstanding": 20275991,
+    "shares_outstanding_asof": "2026-09-30"
+   },
+   "evidence": {
+    "resale_shares": {
+     "quote": "Up to 3,125,752 Shares of Common Stock Offered by the Selling Stockholders This prospectus supplement updates and supplements the information contained in the prospectus dated December 30, 2025 (as may be supplemented or amended from time to time, the “Prospectus”), which forms part of our registration statement on Form S-1 (File No.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1471727/000149315226058842/form424b3.htm"
+    },
+    "shares_outstanding": {
+     "quote": "4.27 | | | $ | 6.60 | | Third Quarter | | $ | 11.97 | | | $ | 5.44 | | Fourth Quarter | | $ | 5.44 | | | $ | 1.35 | Holders of Common Stock As of September 30, 2026, we had 20,275,991 shares of our common stock issued and outstanding, with 363 record holders of our common stock.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1471727/000149315226058842/form424b3.htm"
+    }
+   },
+   "links": {
+    "edgar": "https://www.sec.gov/Archives/edgar/data/1471727/000149315226058842/form424b3.htm",
+    "index": "https://www.sec.gov/Archives/edgar/data/1471727/000149315226058842/0001493152-26-058842-index.htm"
+   },
+   "company_from_filing": null,
+   "company": "SRX Global Inc.",
+   "ticker": "SRXH",
+   "accession": "0001493152-26-058842",
+   "cik": 1471727,
+   "filed": "2026-12-30",
+   "form_name": "Resale prospectus / supplement",
+   "source": "SEC EDGAR",
+   "metrics": {
+    "overhang_pct": 15.4
+   },
+   "summary": "3.13M shares registered; 20.28M shares outstanding.",
+   "status": "Resale Registration"
+  },
+  {
+   "form": "424B3",
+   "mechanism": "Resale Registration",
+   "tags": [
+    "Resale"
+   ],
+   "facts": {
+    "resale_shares": 30635312,
+    "shares_outstanding": 33613214,
+    "shares_outstanding_asof": "2026-12-23"
+   },
+   "evidence": {
+    "resale_shares": {
+     "quote": "30,635,312 Shares of Common Stock by the Selling Securityholders This prospectus relates to the offer and resale from time to time by the selling securityholders named in this prospectus of up to 30,635,312 shares of common stock, par value $0.0001 per share of Oak Hill Bio Inc.",
+     "source": "https://www.sec.gov/Archives/edgar/data/2118032/000119312526515362/d110498d424b3.htm"
+    },
+    "shares_outstanding": {
+     "quote": "The beneficial ownership of common stock is based on 33,613,214 shares of common stock issued and outstanding as of December 23, 2026.",
+     "source": "https://www.sec.gov/Archives/edgar/data/2118032/000119312526515362/d110498d424b3.htm"
+    }
+   },
+   "links": {
+    "edgar": "https://www.sec.gov/Archives/edgar/data/2118032/000119312526515362/d110498d424b3.htm",
+    "index": "https://www.sec.gov/Archives/edgar/data/2118032/000119312526515362/0001193125-26-515362-index.htm"
+   },
+   "company_from_filing": null,
+   "company": "Oak Hill Bio Inc.",
+   "ticker": "OAKH",
+   "accession": "0001193125-26-515362",
+   "cik": 2118032,
+   "filed": "2026-12-30",
+   "form_name": "Resale prospectus / supplement",
+   "source": "SEC EDGAR",
+   "metrics": {
+    "overhang_pct": 91.1
+   },
+   "summary": "30.64M shares registered; 33.61M shares outstanding.",
+   "status": "Resale Registration"
+  },
+  {
+   "form": "S-3",
+   "mechanism": "Shelf Registration",
+   "tags": [
+    "Shelf"
+   ],
+   "facts": {},
+   "evidence": {},
+   "links": {
+    "edgar": "https://www.sec.gov/Archives/edgar/data/1825088/000162828026081435/forms-3seriesbpreferred.htm",
+    "index": "https://www.sec.gov/Archives/edgar/data/1825088/000162828026081435/0001628280-26-081435-index.htm"
+   },
+   "company_from_filing": null,
+   "company": "Dream Finders Homes, Inc.",
+   "ticker": "DFH",
+   "accession": "0001628280-26-081435",
+   "cik": 1825088,
+   "filed": "2026-12-29",
+   "form_name": "Shelf registration statement",
+   "source": "SEC EDGAR",
+   "metrics": {},
+   "summary": "Key figures are not stated in the filing extract; see the EDGAR source for details.",
+   "status": "Shelf registration"
+  },
+  {
+   "form": "424B5",
+   "mechanism": "Registered Direct",
+   "tags": [],
+   "facts": {
+    "shares_offered": 200000,
+    "price_per_share": 0.5111,
+    "offering_amount_usd": 102220.0,
+    "net_proceeds_usd": 52220.0,
+    "reference_price_usd": 0.5111,
+    "shares_outstanding": 9785216,
+    "shares_outstanding_asof": "2026-12-28"
+   },
+   "evidence": {
+    "shares_offered": {
+     "quote": "200,000 Shares of Common Stock We are offering 200,000 shares of our common stock, $0.0001 par value per share, pursuant to this prospectus supplement and the accompanying prospectus to an institutional investor.",
+     "source": "https://www.sec.gov/Archives/edgar/data/2030763/000149315226058591/form424b5.htm"
+    },
+    "price_per_share": {
+     "quote": "The purchase price of each share of common stock to the purchasers identified in the securities purchase agreement dated December 29, 2026, by and among us and the purchasers listed on the signature pages thereto (the “SPA”) is $0.5111 per share.",
+     "source": "https://www.sec.gov/Archives/edgar/data/2030763/000149315226058591/form424b5.htm"
+    },
+    "offering_amount_usd": {
+     "quote": "| | | | Use of Proceeds | | The gross proceeds from our sale of securities in this offering will be approximately $102,220, before deducting estimated offering expenses payable by us.",
+     "source": "https://www.sec.gov/Archives/edgar/data/2030763/000149315226058591/form424b5.htm"
+    },
+    "net_proceeds_usd": {
+     "quote": "| S-10 USE OF PROCEEDS We expect to receive net proceeds from this offering of approximately $52,220, after deducting estimated offering expenses payable by us.",
+     "source": "https://www.sec.gov/Archives/edgar/data/2030763/000149315226058591/form424b5.htm"
+    },
+    "reference_price_usd": {
+     "quote": "Our common stock is traded on The Nasdaq Capital Market under the symbol “MEDS.” On December 28, 2026, the last sale price of our common stock as reported on The Nasdaq Capital Market was $0.5111 per share.",
+     "source": "https://www.sec.gov/Archives/edgar/data/2030763/000149315226058591/form424b5.htm"
+    },
+    "shares_outstanding": {
+     "quote": "| (1) | The number of shares of common stock to be outstanding immediately after this offering is based on 9,785,216 shares of our common stock outstanding as of December 28, 2026, and excludes, as of such date: | ● | 9,442,355 shares of common stock issuable upon exercise of warrants with a weighted average exercise price of $7.31; | ● | approximately 20,6",
+     "source": "https://www.sec.gov/Archives/edgar/data/2030763/000149315226058591/form424b5.htm"
+    }
+   },
+   "links": {
+    "edgar": "https://www.sec.gov/Archives/edgar/data/2030763/000149315226058591/form424b5.htm",
+    "index": "https://www.sec.gov/Archives/edgar/data/2030763/000149315226058591/0001493152-26-058591-index.htm"
+   },
+   "company_from_filing": null,
+   "company": "DataMeds AI, Inc.",
+   "ticker": "MEDS",
+   "accession": "0001493152-26-058591",
+   "cik": 2030763,
+   "filed": "2026-12-29",
+   "form_name": "Prospectus supplement (offering)",
+   "source": "SEC EDGAR",
+   "metrics": {
+    "post_offering_shares": 9985216,
+    "dilution_pct": 2.0
+   },
+   "summary": "200,000 shares; at $0.5111 per share; gross $102,220; 9.79M shares outstanding.",
+   "status": "Registered direct"
+  },
   {
    "form": "8-K",
    "mechanism": "Securities Purchase Agreement",
@@ -66,6 +500,57 @@
    "metrics": {},
    "summary": "554,201 shares; at $0.9022 per share; gross $500,000; warrants for 554,201 shares.",
    "status": "Securities Purchase Agreement"
+  },
+  {
+   "form": "424B5",
+   "mechanism": "Registered Direct",
+   "tags": [
+    "Pre-Funded Warrants",
+    "Warrants"
+   ],
+   "facts": {
+    "price_per_share": 0.4968052343,
+    "shares_outstanding": 92536889,
+    "shares_outstanding_asof": "2026-12-24",
+    "warrant_shares": 33049854,
+    "warrant_exercise_price": 1e-05
+   },
+   "evidence": {
+    "price_per_share": {
+     "quote": "(the “Company”) is offering, in a registered direct offering (the “Offering”) to a single purchaser, pre-funded warrants to purchase up to 33,049,854 shares of common stock, par value $0.00001 per share (the “Common Stock”), at a purchase price of $0.4968052343 per pre-funded warrant (the “Pre- Funded Warrants”).",
+     "source": "https://www.sec.gov/Archives/edgar/data/1775194/000147793226007773/upxi_424b5.htm"
+    },
+    "shares_outstanding": {
+     "quote": "| | | | Nasdaq Capital Market trading symbol: | | “UPXI” (1) The 92,536,889 shares of our Common Stock issued and outstanding as of December 24, 2026 excludes the following: | | · | 662,450 shares of our Common Stock issuable upon the exercise of stock options outstanding as of December 24, 2026, at a weighted average exercise",
+     "source": "https://www.sec.gov/Archives/edgar/data/1775194/000147793226007773/upxi_424b5.htm"
+    },
+    "warrant_shares": {
+     "quote": "Pre-Funded Warrants to Purchase Up to 33,049,854 Shares of Common Stock 33,049,854 Shares of Common Stock Underlying the Pre-Funded Warrants Pursuant to this prospectus supplement and the accompanying prospectus, Upexi, Inc.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1775194/000147793226007773/upxi_424b5.htm"
+    },
+    "warrant_exercise_price": {
+     "quote": "Each Pre-Funded Warrant will be exercisable for one share of Common Stock at an exercise price of $0.00001 per share, will be immediately exercisable upon issuance, and may be exercised at any time until exercised in full.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1775194/000147793226007773/upxi_424b5.htm"
+    }
+   },
+   "links": {
+    "edgar": "https://www.sec.gov/Archives/edgar/data/1775194/000147793226007773/upxi_424b5.htm",
+    "index": "https://www.sec.gov/Archives/edgar/data/1775194/000147793226007773/0001477932-26-007773-index.htm"
+   },
+   "company_from_filing": null,
+   "company": "UPEXI, INC.",
+   "ticker": "UPXI",
+   "accession": "0001477932-26-007773",
+   "cik": 1775194,
+   "filed": "2026-12-28",
+   "form_name": "Prospectus supplement (offering)",
+   "source": "SEC EDGAR",
+   "metrics": {
+    "post_offering_shares": 125586743,
+    "dilution_pct": 26.3
+   },
+   "summary": "Pre-funded warrant financing; at $0.4968 per share; warrants for 33.05M shares at $0.00; 92.54M shares outstanding.",
+   "status": "Registered direct"
   },
   {
    "form": "424B5",
@@ -233,45 +718,6 @@
    "status": "Public Offering"
   },
   {
-   "form": "424B3",
-   "mechanism": "Resale Registration",
-   "tags": [
-    "Resale"
-   ],
-   "facts": {
-    "resale_shares": 4118234,
-    "shares_outstanding": 3092543,
-    "shares_outstanding_asof": "2026-11-24"
-   },
-   "evidence": {
-    "resale_shares": {
-     "quote": "Primary Offering of 4,118,234 Shares of Common Stock Issuable Upon Exercise of Pre-Funded Warrants Secondary Offering of 6,473,785 Shares Common Stock Offered by the Selling Securityholders This prospectus relates to the issuance by",
-     "source": "https://www.sec.gov/Archives/edgar/data/1787297/000119312526510906/remix_424b3.htm"
-    },
-    "shares_outstanding": {
-     "quote": "The column entitled “Percentage of Shares Outstanding Beneficially Owned” is based on a total of 3,092,543 shares of our common stock outstanding as of November 24, 2026, after giving effect to the Merger Reverse Stock Split.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1787297/000119312526510906/remix_424b3.htm"
-    }
-   },
-   "links": {
-    "edgar": "https://www.sec.gov/Archives/edgar/data/1787297/000119312526510906/remix_424b3.htm",
-    "index": "https://www.sec.gov/Archives/edgar/data/1787297/000119312526510906/0001193125-26-510906-index.htm"
-   },
-   "company_from_filing": null,
-   "company": "Remix Therapeutics, Inc.",
-   "ticker": "RMTX",
-   "accession": "0001193125-26-510906",
-   "cik": 1787297,
-   "filed": "2026-12-28",
-   "form_name": "Resale prospectus / supplement",
-   "source": "SEC EDGAR",
-   "metrics": {
-    "overhang_pct": 133.2
-   },
-   "summary": "4.12M shares registered; 3.09M shares outstanding.",
-   "status": "Resale Registration"
-  },
-  {
    "form": "144",
    "mechanism": "Insider Sale Notice",
    "tags": [
@@ -396,534 +842,6 @@
    "metrics": {},
    "summary": "144,170 shares proposed for sale; approx. $525,817; by Officer; approx. sale date 12/28/2026.",
    "status": "Insider sale notice"
-  },
-  {
-   "form": "S-3",
-   "mechanism": "Shelf Registration",
-   "tags": [
-    "Shelf"
-   ],
-   "facts": {
-    "shelf_amount_usd": 500000000.0
-   },
-   "evidence": {
-    "shelf_amount_usd": {
-     "quote": "(“we” or “us”) may offer and sell up to $500,000,000 in the aggregate of the securities listed above from time to time, together or separately, in one or more classes or series, in amounts, at prices and on terms that we will determine at the time of offering.",
-     "source": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026132489/ea0315966-s3_whitefiber.htm"
-    }
-   },
-   "links": {
-    "edgar": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026132489/ea0315966-s3_whitefiber.htm",
-    "index": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026132489/0001213900-26-132489-index.htm"
-   },
-   "company_from_filing": null,
-   "company": "WhiteFiber, Inc.",
-   "ticker": "WYFI",
-   "accession": "0001213900-26-132489",
-   "cik": 2042022,
-   "filed": "2026-12-23",
-   "form_name": "Shelf registration statement",
-   "source": "SEC EDGAR",
-   "metrics": {},
-   "summary": "Shelf registration for up to $500.00M.",
-   "status": "Shelf registration"
-  },
-  {
-   "form": "S-3",
-   "mechanism": "Shelf Registration",
-   "tags": [
-    "Shelf"
-   ],
-   "facts": {
-    "shelf_amount_usd": 700000000.0
-   },
-   "evidence": {
-    "shelf_amount_usd": {
-     "quote": "$700,000,000 Common Shares Preferred Shares Subscription Receipts Debt Securities Warrants Units We may from time to time offer and sell our common shares, preferred shares, subscription receipts, debt secu",
-     "source": "https://www.sec.gov/Archives/edgar/data/1374339/000110465926140615/pmn-20261223xs3.htm"
-    }
-   },
-   "links": {
-    "edgar": "https://www.sec.gov/Archives/edgar/data/1374339/000110465926140615/pmn-20261223xs3.htm",
-    "index": "https://www.sec.gov/Archives/edgar/data/1374339/000110465926140615/0001104659-26-140615-index.htm"
-   },
-   "company_from_filing": null,
-   "company": "ProMIS Neurosciences Inc.",
-   "ticker": "PMN",
-   "accession": "0001104659-26-140615",
-   "cik": 1374339,
-   "filed": "2026-12-23",
-   "form_name": "Shelf registration statement",
-   "source": "SEC EDGAR",
-   "metrics": {},
-   "summary": "Shelf registration for up to $700.00M.",
-   "status": "Shelf registration"
-  },
-  {
-   "form": "8-K",
-   "mechanism": "Securities Purchase Agreement",
-   "tags": [
-    "Convertible",
-    "Warrants",
-    "Private Placement"
-   ],
-   "facts": {
-    "shares_offered": 3322255,
-    "price_per_share": 1.204,
-    "offering_amount_usd": 4000000.0,
-    "convertible_shares": 1245846
-   },
-   "evidence": {
-    "shares_offered": {
-     "quote": "ch the Company agreed to issue and sell, in a private placement (the “Matinas PIPE”), (i) at an initial closing (the “Initial Closing”), an aggregate of 3,322,255 shares (the “Common Shares”) of the Company’s common stock, par value $0.0001 per share (the “Common Stock”), at a purchase price of $1.204 per share (the “Per Share Purchase Price”), for aggregate gross proceeds of approximately $4,000,0",
-     "source": "https://www.sec.gov/Archives/edgar/data/1582554/000149315226058007/form8-k.htm"
-    },
-    "price_per_share": {
-     "quote": "n aggregate of 3,322,255 shares (the “Common Shares”) of the Company’s common stock, par value $0.0001 per share (the “Common Stock”), at a purchase price of $1.204 per share (the “Per Share Purchase Price”), for aggregate gross proceeds of approximately $4,000,000, and (ii) at a second closing (the “Second Closing”), an aggregate of 1,500 shares of th",
-     "source": "https://www.sec.gov/Archives/edgar/data/1582554/000149315226058007/form8-k.htm"
-    },
-    "offering_amount_usd": {
-     "quote": ", par value $0.0001 per share (the “Common Stock”), at a purchase price of $1.204 per share (the “Per Share Purchase Price”), for aggregate gross proceeds of approximately $4,000,000, and (ii) at a second closing (the “Second Closing”), an aggregate of 1,500 shares of the Company’s newly designated Series E Convertible Preferred Stock, par value $0.0001 per sha",
-     "source": "https://www.sec.gov/Archives/edgar/data/1582554/000149315226058007/form8-k.htm"
-    },
-    "convertible_shares": {
-     "quote": "er share (the “Preferred Stock”), with a stated value of $1,000 per share (the “Stated Value”), for aggregate gross proceeds of $1,500,000, initially convertible into up to 1,245,846 shares of Common Stock (the “Conversion Shares”).",
-     "source": "https://www.sec.gov/Archives/edgar/data/1582554/000149315226058007/form8-k.htm"
-    }
-   },
-   "links": {
-    "edgar": "https://www.sec.gov/Archives/edgar/data/1582554/000149315226058007/form8-k.htm",
-    "index": "https://www.sec.gov/Archives/edgar/data/1582554/000149315226058007/0001493152-26-058007-index.htm"
-   },
-   "company_from_filing": null,
-   "company": "Matinas BioPharma Holdings, Inc.",
-   "ticker": "MTNB",
-   "accession": "0001493152-26-058007",
-   "cik": 1582554,
-   "filed": "2026-12-23",
-   "form_name": "Current report (financing)",
-   "source": "SEC EDGAR",
-   "metrics": {},
-   "summary": "3.32M shares; at $1.204 per share; gross $4.00M; preferred convertible into up to 1.25M shares.",
-   "status": "Securities Purchase Agreement"
-  },
-  {
-   "form": "8-K",
-   "mechanism": "Securities Purchase Agreement",
-   "tags": [
-    "Warrants"
-   ],
-   "facts": {
-    "shares_offered": 3700000,
-    "price_per_share": 0.7,
-    "offering_amount_usd": 2590000.0
-   },
-   "evidence": {
-    "shares_offered": {
-     "quote": "investors (collectively, the “Purchasers”), pursuant to which the Company agreed to issue and sell to the Purchasers, and the Purchasers agreed to purchase from the Company, an aggregate of 3,700,000 shares (the “Shares”) of the Company’s common stock, par value $0.001 per share (the “Common Stock”), at a purchase price of $0.70 per share, for aggregate gross proceeds to the Company of $2,590,000 (the “Offering”).",
-     "source": "https://www.sec.gov/Archives/edgar/data/2017758/000121390026132470/ea0314958-8k_linkhome.htm"
-    },
-    "price_per_share": {
-     "quote": "mpany, an aggregate of 3,700,000 shares (the “Shares”) of the Company’s common stock, par value $0.001 per share (the “Common Stock”), at a purchase price of $0.70 per share, for aggregate gross proceeds to the Company of $2,590,000 (the “Offering”).",
-     "source": "https://www.sec.gov/Archives/edgar/data/2017758/000121390026132470/ea0314958-8k_linkhome.htm"
-    },
-    "offering_amount_usd": {
-     "quote": "(the “Shares”) of the Company’s common stock, par value $0.001 per share (the “Common Stock”), at a purchase price of $0.70 per share, for aggregate gross proceeds to the Company of $2,590,000 (the “Offering”).",
-     "source": "https://www.sec.gov/Archives/edgar/data/2017758/000121390026132470/ea0314958-8k_linkhome.htm"
-    }
-   },
-   "links": {
-    "edgar": "https://www.sec.gov/Archives/edgar/data/2017758/000121390026132470/ea0314958-8k_linkhome.htm",
-    "index": "https://www.sec.gov/Archives/edgar/data/2017758/000121390026132470/0001213900-26-132470-index.htm"
-   },
-   "company_from_filing": null,
-   "company": "Linkhome Holdings Inc.",
-   "ticker": "LHAI",
-   "accession": "0001213900-26-132470",
-   "cik": 2017758,
-   "filed": "2026-12-23",
-   "form_name": "Current report (financing)",
-   "source": "SEC EDGAR",
-   "metrics": {},
-   "summary": "3.70M shares; at $0.70 per share; gross $2.59M.",
-   "status": "Securities Purchase Agreement"
-  },
-  {
-   "form": "8-K",
-   "mechanism": "Securities Purchase Agreement",
-   "tags": [
-    "Convertible",
-    "Warrants",
-    "Private Placement",
-    "Pre-Funded Warrants"
-   ],
-   "facts": {
-    "warrant_shares": 12553247,
-    "shares_offered": 8503159,
-    "price_per_share": 0.95,
-    "warrant_exercise_price": 0.0001
-   },
-   "evidence": {
-    "warrant_shares": {
-     "quote": "“Shares”) of the Company’s common stock, par value $0.0001 per share (the “Common Stock”), at a purchase price of $0.95 per Share and (ii) pre-funded warrants to purchase 12,553,247 shares of Common Stock at a purchase price of $0.9499 per pre-funded warrant.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1855485/000119312526508758/cldi-20261219.htm"
-    },
-    "shares_offered": {
-     "quote": "uant to which the Company agreed to issue and sell directly to the Purchasers, in a private placement (the “Offering”), an aggregate of (i) 8,503,159 shares (the “Shares”) of the Company’s common stock, par value $0.0001 per share (the “Common Stock”), at a purchase price of $0.95 per Share and (ii) pre-funded warrants to purchase 12,553,247 shares of Common Stock at a purchase price of $0.9499 per pre-funded warrant.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1855485/000119312526508758/cldi-20261219.htm"
-    },
-    "price_per_share": {
-     "quote": ", an aggregate of (i) 8,503,159 shares (the “Shares”) of the Company’s common stock, par value $0.0001 per share (the “Common Stock”), at a purchase price of $0.95 per Share and (ii) pre-funded warrants to purchase 12,553,247 shares of Common Stock at a purchase price of $0.9499 per pre-funded warrant.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1855485/000119312526508758/cldi-20261219.htm"
-    },
-    "warrant_exercise_price": {
-     "quote": "The pre-funded warrants have an exercise price of $0.0001 per share and are exercisable from issuance until exercised in full, including on a cashless basis.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1855485/000119312526508758/cldi-20261219.htm"
-    }
-   },
-   "links": {
-    "edgar": "https://www.sec.gov/Archives/edgar/data/1855485/000119312526508758/cldi-20261219.htm",
-    "index": "https://www.sec.gov/Archives/edgar/data/1855485/000119312526508758/0001193125-26-508758-index.htm"
-   },
-   "company_from_filing": null,
-   "company": "Calidi Biotherapeutics, Inc.",
-   "ticker": "CLDI",
-   "accession": "0001193125-26-508758",
-   "cik": 1855485,
-   "filed": "2026-12-23",
-   "form_name": "Current report (financing)",
-   "source": "SEC EDGAR",
-   "metrics": {
-    "implied_gross_usd": 8078001.05
-   },
-   "summary": "8.50M shares; at $0.95 per share; warrants for 12.55M shares at $0.0001.",
-   "status": "Securities Purchase Agreement"
-  },
-  {
-   "form": "424B5",
-   "mechanism": "Underwritten Offering",
-   "tags": [],
-   "facts": {
-    "shares_offered": 4497828,
-    "price_per_share": 4.6,
-    "net_proceeds_usd": 19300000.0,
-    "shares_outstanding": 14608421,
-    "shares_outstanding_asof": "2026-12-21",
-    "concurrent_shares": 276401
-   },
-   "evidence": {
-    "shares_offered": {
-     "quote": "4,497,828 Shares of Common Stock We are offering 4,497,828 shares of our common stock, par value $0.0001 per share (“common stock”), at an offering price of $4.60 per share, pursuant to this prospectus supplement, the accompanying base prospectus and an underwriting agreement, dated December 22, 2026 (the “Underwriting Agreement”).",
-     "source": "https://www.sec.gov/Archives/edgar/data/1822791/000143774926040622/clnn20261208_424b5.htm"
-    },
-    "price_per_share": {
-     "quote": "4,497,828 Shares of Common Stock We are offering 4,497,828 shares of our common stock, par value $0.0001 per share (“common stock”), at an offering price of $4.60 per share, pursuant to this prospectus supplement, the accompanying base prospectus and an underwriting agreement, dated December 22, 2026 (the “Underwriting Agreement”).",
-     "source": "https://www.sec.gov/Archives/edgar/data/1822791/000143774926040622/clnn20261208_424b5.htm"
-    },
-    "net_proceeds_usd": {
-     "quote": "S-13 USE OF PROCEEDS We estimate the net proceeds from this offering will be approximately $19.3 million from the sale of our common stock, after deducting underwriting discounts and commissions and estimated offering expenses payable by us.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1822791/000143774926040622/clnn20261208_424b5.htm"
-    },
-    "shares_outstanding": {
-     "quote": "| | | | Nasdaq Capital Market symbol | | “CLNN” The number of shares of our common stock outstanding immediately after this offering is based on 14,608,421 shares of common stock outstanding as of December 21, 2026, and excludes the following: | | ● | 3,825,056 shares of common stock issuable upon exercise of stock options outstanding as of December 21, 2026 with a weighted-average exercise",
-     "source": "https://www.sec.gov/Archives/edgar/data/1822791/000143774926040622/clnn20261208_424b5.htm"
-    },
-    "concurrent_shares": {
-     "quote": "In a concurrent registered direct offering, we entered into securities purchase agreements (the “Securities Purchase Agreements”) pursuant to which we are also offering 276,401 shares of our common stock (the “Concurrent Offering”), including (i) 163,042 shares at an offering price of $4.60 per share to certain of our existing stockholders (the “Current Investors”) and (ii) 113,359 shares at an offering price of $4.94 per share to certain of our directors (the “Affiliate Investors, and collectively with the Current Investors, the “Purchasers”).",
-     "source": "https://www.sec.gov/Archives/edgar/data/1822791/000143774926040622/clnn20261208_424b5.htm"
-    }
-   },
-   "links": {
-    "edgar": "https://www.sec.gov/Archives/edgar/data/1822791/000143774926040622/clnn20261208_424b5.htm",
-    "index": "https://www.sec.gov/Archives/edgar/data/1822791/000143774926040622/0001437749-26-040622-index.htm"
-   },
-   "company_from_filing": null,
-   "company": "Clene Inc.",
-   "ticker": "CLNN",
-   "accession": "0001437749-26-040622",
-   "cik": 1822791,
-   "filed": "2026-12-23",
-   "form_name": "Prospectus supplement (offering)",
-   "source": "SEC EDGAR",
-   "metrics": {
-    "implied_gross_usd": 20690008.8,
-    "post_offering_shares": 19382650,
-    "dilution_pct": 24.6
-   },
-   "summary": "4.50M shares; plus 276,401 concurrent shares; at $4.60 per share; 14.61M shares outstanding.",
-   "status": "Priced offering"
-  },
-  {
-   "form": "424B5",
-   "mechanism": "Underwritten Offering",
-   "tags": [],
-   "facts": {
-    "shares_offered": 500000,
-    "price_per_share": 2.0,
-    "offering_amount_usd": 1000000.0,
-    "net_proceeds_usd": 945000.0,
-    "reference_price_usd": 2.08,
-    "shares_outstanding": 19642060,
-    "shares_outstanding_asof": "2026-12-22"
-   },
-   "evidence": {
-    "shares_offered": {
-     "quote": "333-299400 PROSPECTUS SUPPLEMENT (To Prospectus Dated October 16, 2026) 500,000 shares of Common Stock We are offering 500,000 shares of our common stock at an offering price of $2.00 per share.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1962481/000149315226058006/form424b5.htm"
-    },
-    "price_per_share": {
-     "quote": "After giving effect to our sale of 500,000 shares in this offering at the public offering price of $2.00 per share, and after deducting estimated underwriting discounts and commissions and estimated offering expenses payable by us for net proceeds of approximately $945,000, our pro forma as adjusted net tangible book value as of September 30, 2026 would have been approximately $11.4 million, or approximately $0.56 per share.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1962481/000149315226058006/form424b5.htm"
-    },
-    "offering_amount_usd": {
-     "quote": "We will receive $1,000,000 in gross proceeds and approximately $945,000 in net proceeds, after deducting the underwriting discount and estimated offering expenses payable by us.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1962481/000149315226058006/form424b5.htm"
-    },
-    "net_proceeds_usd": {
-     "quote": "| | | | Use of proceeds | | We estimate that the net proceeds from this offering will be approximately $945,000. We intend to use the net proceeds of this offering for working capital and general corporate purposes, including operating expenses and capital expenditures.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1962481/000149315226058006/form424b5.htm"
-    },
-    "reference_price_usd": {
-     "quote": "On December 22, 2026, the last reported sales price for our common stock was $2.08 per share.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1962481/000149315226058006/form424b5.htm"
-    },
-    "shares_outstanding": {
-     "quote": "| | | | Nasdaq Symbol | | “BOF” (1) The number of shares of our common stock outstanding is based on 19,642,060 shares of our common stock outstanding as of December 22, 2026 and the sale of 500,000 shares of our common stock, and excludes the following: | | ● | 3,824,848 shares of our common stock issuable upon conversion of $2,900,000 of outstanding",
-     "source": "https://www.sec.gov/Archives/edgar/data/1962481/000149315226058006/form424b5.htm"
-    }
-   },
-   "links": {
-    "edgar": "https://www.sec.gov/Archives/edgar/data/1962481/000149315226058006/form424b5.htm",
-    "index": "https://www.sec.gov/Archives/edgar/data/1962481/000149315226058006/0001493152-26-058006-index.htm"
-   },
-   "company_from_filing": null,
-   "company": "BranchOut Food Inc.",
-   "ticker": "BOF",
-   "accession": "0001493152-26-058006",
-   "cik": 1962481,
-   "filed": "2026-12-23",
-   "form_name": "Prospectus supplement (offering)",
-   "source": "SEC EDGAR",
-   "metrics": {
-    "post_offering_shares": 20142060,
-    "dilution_pct": 2.5
-   },
-   "summary": "500,000 shares; at $2.00 per share; gross $1.00M; 19.64M shares outstanding.",
-   "status": "Priced offering"
-  },
-  {
-   "form": "424B3",
-   "mechanism": "Resale Registration",
-   "tags": [
-    "Resale"
-   ],
-   "facts": {
-    "resale_shares": 2155130
-   },
-   "evidence": {
-    "resale_shares": {
-     "quote": "333-300432 PROSPECTUS 2,155,130 Common Shares This prospectus relates to the possible resale from time to time of up to 2,155,130 of our common shares, which are held by the selling shareholders identified in this prospectus.",
-     "source": "https://www.sec.gov/Archives/edgar/data/876343/000119312526508812/lctx-20261222.htm"
-    }
-   },
-   "links": {
-    "edgar": "https://www.sec.gov/Archives/edgar/data/876343/000119312526508812/lctx-20261222.htm",
-    "index": "https://www.sec.gov/Archives/edgar/data/876343/000119312526508812/0001193125-26-508812-index.htm"
-   },
-   "company_from_filing": null,
-   "company": "Lineage Cell Therapeutics, Inc.",
-   "ticker": "LCTX",
-   "accession": "0001193125-26-508812",
-   "cik": 876343,
-   "filed": "2026-12-23",
-   "form_name": "Resale prospectus / supplement",
-   "source": "SEC EDGAR",
-   "metrics": {},
-   "summary": "2.16M shares registered.",
-   "status": "Resale Registration"
-  },
-  {
-   "form": "424B3",
-   "mechanism": "Resale Registration",
-   "tags": [
-    "Resale"
-   ],
-   "facts": {
-    "resale_shares": 28708379,
-    "shares_outstanding": 17246356,
-    "shares_outstanding_asof": "2026-12-09",
-    "prefunded_warrant_shares": 25450980
-   },
-   "evidence": {
-    "resale_shares": {
-     "quote": "333-300601 PROSPECTUS 28,708,379 Shares of Common Stock This prospectus relates to the resale by the selling stockholders (the “Selling Stockholders”) identified in this prospectus under the section “The Selling Stockholders,” or their",
-     "source": "https://www.sec.gov/Archives/edgar/data/1411690/000141169026000072/bngo_424b3_prospectus_to.htm"
-    },
-    "shares_outstanding": {
-     "quote": "| Nasdaq Capital Market symbol | | “BNGO” (1) The number of our shares of common stock shown above to be outstanding immediately before and after this offering is based on 17,246,356 shares of our common stock outstanding as of December 9, 2026, and excludes: • 616,333 shares of common stock issuable upon the exercise of outstanding stock options with a weighted-average exercise price of $37.84 per share; • 11,916,424 sh",
-     "source": "https://www.sec.gov/Archives/edgar/data/1411690/000141169026000072/bngo_424b3_prospectus_to.htm"
-    },
-    "prefunded_warrant_shares": {
-     "quote": "aggregate of 3,085,185 shares (the “Investor Shares”) of the Company’s common stock, par value $0.0001 per share (the “common stock”), (ii) an aggregate of 25,450,980 shares of common stock (the “Pre-Funded Warrant Shares”) issuable upon exercise of certain pre-funded warrants (the “Pre-Funded Warrants”) that were acquired, in each case, under that certain securities purchase agreement, dated as of D",
-     "source": "https://www.sec.gov/Archives/edgar/data/1411690/000141169026000072/bngo_424b3_prospectus_to.htm"
-    }
-   },
-   "links": {
-    "edgar": "https://www.sec.gov/Archives/edgar/data/1411690/000141169026000072/bngo_424b3_prospectus_to.htm",
-    "index": "https://www.sec.gov/Archives/edgar/data/1411690/000141169026000072/0001411690-26-000072-index.htm"
-   },
-   "company_from_filing": null,
-   "company": "Bionano Genomics, Inc.",
-   "ticker": "BNGO",
-   "accession": "0001411690-26-000072",
-   "cik": 1411690,
-   "filed": "2026-12-23",
-   "form_name": "Resale prospectus / supplement",
-   "source": "SEC EDGAR",
-   "metrics": {
-    "overhang_pct": 166.5,
-    "post_offering_shares": 42697336,
-    "dilution_pct": 59.6,
-    "dilution_basis": "pre-funded warrants exercised in full"
-   },
-   "summary": "28.71M shares registered; 17.25M shares outstanding.",
-   "status": "Resale Registration"
-  },
-  {
-   "form": "S-3",
-   "mechanism": "Shelf Registration",
-   "tags": [
-    "Shelf"
-   ],
-   "facts": {
-    "shelf_amount_usd": 350000000.0
-   },
-   "evidence": {
-    "shelf_amount_usd": {
-     "quote": "PROSPECTUS $350,000,000 Common Stock Preferred Stock Debt Securities Warrants Units Rights We may offer and sell up to $350,000,000 in the aggregate of the securities identified above from time to time in one or more offerings.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1583648/000110465926140144/tm2632163-1_s3.htm"
-    }
-   },
-   "links": {
-    "edgar": "https://www.sec.gov/Archives/edgar/data/1583648/000110465926140144/tm2632163-1_s3.htm",
-    "index": "https://www.sec.gov/Archives/edgar/data/1583648/000110465926140144/0001104659-26-140144-index.htm"
-   },
-   "company_from_filing": null,
-   "company": "PALVELLA THERAPEUTICS, INC.",
-   "ticker": "PVLA",
-   "accession": "0001104659-26-140144",
-   "cik": 1583648,
-   "filed": "2026-12-22",
-   "form_name": "Shelf registration statement",
-   "source": "SEC EDGAR",
-   "metrics": {},
-   "summary": "Shelf registration for up to $350.00M.",
-   "status": "Shelf registration"
-  },
-  {
-   "form": "424B5",
-   "mechanism": "Best-Efforts Offering",
-   "tags": [
-    "Pre-Funded Warrants",
-    "Warrants",
-    "Best Efforts"
-   ],
-   "facts": {
-    "shares_offered": 2165332,
-    "price_per_share": 0.75,
-    "shares_outstanding": 6513108,
-    "warrant_shares": 466667,
-    "warrant_exercise_price": 0.001
-   },
-   "evidence": {
-    "shares_offered": {
-     "quote": "333-286663 PROSPECTUS SUPPLEMENT dated December 22, 2026 (To Prospectus dated April 29, 2025) 2,165,332 Shares of Common Stock Pre-Funded Warrants to Purchase up to 466,667 Shares of Common Stock We are offering 2,165,332 shares of common stock at a public offering price for each share of common stock of $0.75 per share, which is equal to the reported sale price per share of our common stock on The Nasdaq Capital Market on December 21, 2026, pursuant to this prospectus supplement in a “best efforts” offering.",
-     "source": "https://www.sec.gov/Archives/edgar/data/22701/000121390026132000/ea0316268-424b5_sunation.htm"
-    },
-    "price_per_share": {
-     "quote": "333-286663 PROSPECTUS SUPPLEMENT dated December 22, 2026 (To Prospectus dated April 29, 2025) 2,165,332 Shares of Common Stock Pre-Funded Warrants to Purchase up to 466,667 Shares of Common Stock We are offering 2,165,332 shares of common stock at a public offering price for each share of common stock of $0.75 per share, which is equal to the reported sale price per share of our common stock on The Nasdaq Capital Market on December 21, 2026, pursuant to this prospectus supplement in a “best efforts” offering.",
-     "source": "https://www.sec.gov/Archives/edgar/data/22701/000121390026132000/ea0316268-424b5_sunation.htm"
-    },
-    "shares_outstanding": {
-     "quote": "| | | | Common stock outstanding immediately before this offering | | 6,513,108 shares | | | | Common stock outstanding immediately after this offering | | 8,678,440 shares, and assuming no sale or exercise of any Pre-Funded Warrants.",
-     "source": "https://www.sec.gov/Archives/edgar/data/22701/000121390026132000/ea0316268-424b5_sunation.htm"
-    },
-    "warrant_shares": {
-     "quote": "333-286663 PROSPECTUS SUPPLEMENT dated December 22, 2026 (To Prospectus dated April 29, 2025) 2,165,332 Shares of Common Stock Pre-Funded Warrants to Purchase up to 466,667 Shares of Common Stock We are offering 2,165,332 shares of common stock at a public offering price for each share of common stock of $0.75 per share, which is equal to the reported sale",
-     "source": "https://www.sec.gov/Archives/edgar/data/22701/000121390026132000/ea0316268-424b5_sunation.htm"
-    },
-    "warrant_exercise_price": {
-     "quote": "Each Pre-Funded Warrant is exercisable for one share of our common stock and has an exercise price of $0.001 per share.",
-     "source": "https://www.sec.gov/Archives/edgar/data/22701/000121390026132000/ea0316268-424b5_sunation.htm"
-    }
-   },
-   "links": {
-    "edgar": "https://www.sec.gov/Archives/edgar/data/22701/000121390026132000/ea0316268-424b5_sunation.htm",
-    "index": "https://www.sec.gov/Archives/edgar/data/22701/000121390026132000/0001213900-26-132000-index.htm"
-   },
-   "company_from_filing": null,
-   "company": "SUNation Energy, Inc.",
-   "ticker": "SUNE",
-   "accession": "0001213900-26-132000",
-   "cik": 22701,
-   "filed": "2026-12-22",
-   "form_name": "Prospectus supplement (offering)",
-   "source": "SEC EDGAR",
-   "metrics": {
-    "implied_gross_usd": 1623999.0,
-    "post_offering_shares": 8678440,
-    "dilution_pct": 25.0,
-    "fully_diluted_pct": 28.8
-   },
-   "summary": "2.17M shares; at $0.75 per share; warrants for 466,667 shares at $0.001; 6.51M shares outstanding.",
-   "status": "Best-Efforts Offering"
-  },
-  {
-   "form": "424B5",
-   "mechanism": "ATM",
-   "tags": [
-    "ATM"
-   ],
-   "facts": {
-    "offering_amount_usd": 1900000.0,
-    "reference_price_usd": 0.1474,
-    "shares_outstanding": 32844711,
-    "shares_outstanding_asof": "2026-12-18"
-   },
-   "evidence": {
-    "offering_amount_usd": {
-     "quote": "In accordance with the terms of such Sales Agreement and this prospectus supplement, we may offer and sell shares of our common stock having an aggregate offering price of up to $1,900,000 from time to time through or to the Agent, acting as our agent or principal.",
-     "source": "https://www.sec.gov/Archives/edgar/data/2033383/000149315226057894/form424b5.htm"
-    },
-    "reference_price_usd": {
-     "quote": "The last reported sale prices of our shares of common stock and public warrants, as reported on the Nasdaq Capital Market on December 18, 2026 were $0.1474 and $0.0055, respectively.",
-     "source": "https://www.sec.gov/Archives/edgar/data/2033383/000149315226057894/form424b5.htm"
-    },
-    "shares_outstanding": {
-     "quote": "As of the date of this prospectus supplement, the aggregate market value of our outstanding common stock held by non-affiliates pursuant to General Instruction I.B.6 of Form S-3 was $5,791,816, which was calculated based on 32,844,711 shares of common stock outstanding, as of December 18, 2026, of which 16,351,825 shares were held by non-affiliates, and a price per share of $0.3542, which was the closing sale price of our common stock on the Nasdaq Capital Market on November 3, 2026, and which was within 60 days prior to the date of this prospectus supplement.",
-     "source": "https://www.sec.gov/Archives/edgar/data/2033383/000149315226057894/form424b5.htm"
-    }
-   },
-   "links": {
-    "edgar": "https://www.sec.gov/Archives/edgar/data/2033383/000149315226057894/form424b5.htm",
-    "index": "https://www.sec.gov/Archives/edgar/data/2033383/000149315226057894/0001493152-26-057894-index.htm"
-   },
-   "company_from_filing": null,
-   "company": "Fusemachines Inc.",
-   "ticker": "FUSE",
-   "accession": "0001493152-26-057894",
-   "cik": 2033383,
-   "filed": "2026-12-22",
-   "form_name": "Prospectus supplement (offering)",
-   "source": "SEC EDGAR",
-   "metrics": {
-    "implied_shares_at_reference": 12890095,
-    "post_offering_shares": 45734806,
-    "dilution_pct": 28.2,
-    "dilution_basis": "implied at stated reference price"
-   },
-   "summary": "At-the-market program for up to $1.90M; reference price $0.1474; 32.84M shares outstanding.",
-   "status": "ATM · takedown"
   }
  ]
 }
