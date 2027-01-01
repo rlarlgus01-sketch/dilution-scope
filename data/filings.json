@@ -1,16 +1,16 @@
 {
  "meta": {
-  "generated_at": "2026-12-31T08:05:43Z",
+  "generated_at": "2027-01-01T08:09:45Z",
   "generated_by": "scripts/fetch_edgar.py",
   "source": "U.S. SEC EDGAR (www.sec.gov daily index, data.sec.gov, efts.sec.gov)",
   "window": {
-   "start": "2026-12-24",
-   "end": "2026-12-30"
+   "start": "2026-12-25",
+   "end": "2026-12-31"
   },
-  "count": 19,
+  "count": 20,
   "counts_by_form": {
    "424B5": 7,
-   "S-3": 2,
+   "S-3": 3,
    "424B3": 3,
    "144": 3,
    "8-K": 4
@@ -28,19 +28,74 @@
    "facts": {},
    "evidence": {},
    "links": {
-    "edgar": "https://www.sec.gov/Archives/edgar/data/1173204/000119312526515385/cnvs-20261230.htm",
-    "index": "https://www.sec.gov/Archives/edgar/data/1173204/000119312526515385/0001193125-26-515385-index.htm"
+    "edgar": "https://www.sec.gov/Archives/edgar/data/1959023/000121390026134656/ea0315682-03.htm",
+    "index": "https://www.sec.gov/Archives/edgar/data/1959023/000121390026134656/0001213900-26-134656-index.htm"
    },
    "company_from_filing": null,
-   "company": "Cineverse Corp.",
-   "ticker": "CNVS",
-   "accession": "0001193125-26-515385",
-   "cik": 1173204,
-   "filed": "2026-12-30",
+   "company": "RenX Enterprises Corp.",
+   "ticker": "RENX",
+   "accession": "0001213900-26-134656",
+   "cik": 1959023,
+   "filed": "2026-12-31",
    "form_name": "Shelf registration statement",
    "source": "SEC EDGAR",
    "metrics": {},
    "summary": "Key figures are not stated in the filing extract; see the EDGAR source for details.",
+   "status": "Shelf registration"
+  },
+  {
+   "form": "S-3",
+   "mechanism": "Shelf Registration",
+   "tags": [
+    "Shelf"
+   ],
+   "facts": {},
+   "evidence": {},
+   "links": {
+    "edgar": "https://www.sec.gov/Archives/edgar/data/797542/000149315226059054/ex4-3.htm",
+    "index": "https://www.sec.gov/Archives/edgar/data/797542/000149315226059054/0001493152-26-059054-index.htm"
+   },
+   "company_from_filing": null,
+   "company": "QUANTUM X LABS INC.",
+   "ticker": "QXL",
+   "accession": "0001493152-26-059054",
+   "cik": 797542,
+   "filed": "2026-12-31",
+   "form_name": "Shelf registration statement",
+   "source": "SEC EDGAR",
+   "metrics": {},
+   "summary": "Key figures are not stated in the filing extract; see the EDGAR source for details.",
+   "status": "Shelf registration"
+  },
+  {
+   "form": "S-3",
+   "mechanism": "Shelf Registration",
+   "tags": [
+    "Shelf"
+   ],
+   "facts": {
+    "shelf_amount_usd": 100000000.0
+   },
+   "evidence": {
+    "shelf_amount_usd": {
+     "quote": "$100,000,000 Common Stock Warrants Units Rights This prospectus relates to common stock, warrants, units, and rights that we may sell from time to time in one or more offerings up to a total dollar amount of $100,000,000 on terms to be determined at the time of sale.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1326205/000118518526006336/igcs3122926.htm"
+    }
+   },
+   "links": {
+    "edgar": "https://www.sec.gov/Archives/edgar/data/1326205/000118518526006336/igcs3122926.htm",
+    "index": "https://www.sec.gov/Archives/edgar/data/1326205/000118518526006336/0001185185-26-006336-index.htm"
+   },
+   "company_from_filing": null,
+   "company": "IGC Pharma, Inc.",
+   "ticker": "IGC",
+   "accession": "0001185185-26-006336",
+   "cik": 1326205,
+   "filed": "2026-12-31",
+   "form_name": "Shelf registration statement",
+   "source": "SEC EDGAR",
+   "metrics": {},
+   "summary": "Shelf registration for up to $100.00M.",
    "status": "Shelf registration"
   },
   {
@@ -52,34 +107,120 @@
     "Private Placement"
    ],
    "facts": {
-    "warrant_shares": 1000000,
-    "warrant_exercise_price": 0.01
+    "price_per_share": 1.14,
+    "offering_amount_usd": 6600000.0
    },
    "evidence": {
-    "warrant_shares": {
-     "quote": "At the Tenth Closing, the Company is obligated to issue Placement Agent Warrants to purchase up to 1,000,000 shares of Common Stock, representing 10% of the 10,000,000 shares of Common Stock issuable upon conversion of the Preferred Shares sold at the Tenth Closing, having terms substantially similar to the Warrants.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1854275/000109690626002098/zcar-20261221_8k.htm"
+    "price_per_share": {
+     "quote": "ring”), an aggregate of 2,982,456 shares (the “Shares”) of its Class B common stock, par value $0.0001 per share (the “Common Stock”), at a purchase price of $1.14 per share.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1786471/000149315226058972/form8-k.htm"
     },
-    "warrant_exercise_price": {
-     "quote": "The Warrants have an exercise price of $0.01 per share of Common Stock, as adjusted from the initial exercise price of $0.0625 per share of Common Stock pursuant to the price-reset provisions described above, subject to further adjust",
-     "source": "https://www.sec.gov/Archives/edgar/data/1854275/000109690626002098/zcar-20261221_8k.htm"
+    "offering_amount_usd": {
+     "quote": "The Company expects to receive gross proceeds of approximately $6.6 million from the Private Placement.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1786471/000149315226058972/form8-k.htm"
     }
    },
    "links": {
-    "edgar": "https://www.sec.gov/Archives/edgar/data/1854275/000109690626002098/zcar-20261221_8k.htm",
-    "index": "https://www.sec.gov/Archives/edgar/data/1854275/000109690626002098/0001096906-26-002098-index.htm"
+    "edgar": "https://www.sec.gov/Archives/edgar/data/1786471/000149315226058972/form8-k.htm",
+    "index": "https://www.sec.gov/Archives/edgar/data/1786471/000149315226058972/0001493152-26-058972-index.htm"
    },
    "company_from_filing": null,
-   "company": "Zoomcar Holdings, Inc.",
-   "ticker": "ZCAR",
-   "accession": "0001096906-26-002098",
-   "cik": 1854275,
-   "filed": "2026-12-30",
+   "company": "Aptera Motors Corp",
+   "ticker": "SEV",
+   "accession": "0001493152-26-058972",
+   "cik": 1786471,
+   "filed": "2026-12-31",
    "form_name": "Current report (financing)",
    "source": "SEC EDGAR",
    "metrics": {},
-   "summary": "Warrants for 1.00M shares at $0.01.",
+   "summary": "At $1.14 per share; gross $6.60M.",
    "status": "Securities Purchase Agreement"
+  },
+  {
+   "form": "424B5",
+   "mechanism": "ATM",
+   "tags": [
+    "ATM"
+   ],
+   "facts": {
+    "offering_amount_usd": 100000000.0,
+    "reference_price_usd": 3.02,
+    "shares_outstanding": 133242324,
+    "shares_outstanding_asof": "2026-09-30"
+   },
+   "evidence": {
+    "offering_amount_usd": {
+     "quote": "We filed the Prior Prospectuses to register the offer and sale from time to time of our shares of common stock, par value $0.01 per share (the “Common Stock”), having an aggregate offering price of up to $100,000,000, pursuant to the Amended and Restated At-The-Market Offering Agreement, dated August 28, 2026 (the “Original Offering Agreement”), between us and H.C.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1857044/000149315226059046/form424b5.htm"
+    },
+    "reference_price_usd": {
+     "quote": "Our shares of Common Stock are traded on the Nasdaq Capital Market under the symbol “INDP.” The last reported sale price of our shares of Common Stock, as reported on the Nasdaq Capital Market on December 28, 2026, was $3.02 per share.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1857044/000149315226059046/form424b5.htm"
+    },
+    "shares_outstanding": {
+     "quote": "Our net tangible book value as of September 30, 2026 was approximately $10.3 million, or approximately $0.08 per share, based on 133,242,324 shares of Common Stock issued and outstanding as of September 30, 2026.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1857044/000149315226059046/form424b5.htm"
+    }
+   },
+   "links": {
+    "edgar": "https://www.sec.gov/Archives/edgar/data/1857044/000149315226059046/form424b5.htm",
+    "index": "https://www.sec.gov/Archives/edgar/data/1857044/000149315226059046/0001493152-26-059046-index.htm"
+   },
+   "company_from_filing": null,
+   "company": "Indaptus Therapeutics, Inc.",
+   "ticker": "INDP",
+   "accession": "0001493152-26-059046",
+   "cik": 1857044,
+   "filed": "2026-12-31",
+   "form_name": "Prospectus supplement (offering)",
+   "source": "SEC EDGAR",
+   "metrics": {
+    "implied_shares_at_reference": 33112583,
+    "post_offering_shares": 166354907,
+    "dilution_pct": 19.9,
+    "dilution_basis": "implied at stated reference price"
+   },
+   "summary": "At-the-market program for up to $100.00M; reference price $3.02; 133.24M shares outstanding.",
+   "status": "ATM · takedown"
+  },
+  {
+   "form": "424B3",
+   "mechanism": "Resale Registration",
+   "tags": [
+    "Resale"
+   ],
+   "facts": {
+    "resale_shares": 40477067,
+    "shares_outstanding": 59496754,
+    "shares_outstanding_asof": "2026-12-18"
+   },
+   "evidence": {
+    "resale_shares": {
+     "quote": "Resale of up to 40,477,067 shares of common stock Resale of up to 15,000,000 Private Placement Warrants Issuance of up to 20,877,182 shares of common stock underlying Warrants This prospectus relates to (i) the resale of up to 40,477,067 shares of common stock, par value $0.0001 per share (the “common stock”), of Nth Cycle Holdings, Inc.",
+     "source": "https://www.sec.gov/Archives/edgar/data/2102713/000119312526515654/homeland_-_424b3.htm"
+    },
+    "shares_outstanding": {
+     "quote": "The information below is based on an aggregate of 59,496,754 shares of common stock issued and outstanding as of December 18, 2026.",
+     "source": "https://www.sec.gov/Archives/edgar/data/2102713/000119312526515654/homeland_-_424b3.htm"
+    }
+   },
+   "links": {
+    "edgar": "https://www.sec.gov/Archives/edgar/data/2102713/000119312526515654/homeland_-_424b3.htm",
+    "index": "https://www.sec.gov/Archives/edgar/data/2102713/000119312526515654/0001193125-26-515654-index.htm"
+   },
+   "company_from_filing": null,
+   "company": "NTH CYCLE HOLDINGS, INC.",
+   "ticker": "NTH",
+   "accession": "0001193125-26-515654",
+   "cik": 2102713,
+   "filed": "2026-12-31",
+   "form_name": "Resale prospectus / supplement",
+   "source": "SEC EDGAR",
+   "metrics": {
+    "overhang_pct": 68.0
+   },
+   "summary": "40.48M shares registered; 59.50M shares outstanding.",
+   "status": "Resale Registration"
   },
   {
    "form": "8-K",
@@ -217,44 +358,6 @@
    "status": "ATM · takedown"
   },
   {
-   "form": "424B5",
-   "mechanism": "ATM",
-   "tags": [
-    "ATM"
-   ],
-   "facts": {
-    "offering_amount_usd": 8600000.0,
-    "reference_price_usd": 0.48
-   },
-   "evidence": {
-    "offering_amount_usd": {
-     "quote": "333-284387 PROSPECTUS SUPPLEMENT (To Prospectus dated December 18, 2025) Ordinary Shares having an aggregate offering price of up to $8,600,000 ABITS GROUP INC We have entered into an ATM Sales Agreement, dated December 29, 2026, or the Sales Agreement, with Dawson James Securities, Inc., or Dawson James or the Sales Agen",
-     "source": "https://www.sec.gov/Archives/edgar/data/1864055/000149315226058860/form424b5.htm"
-    },
-    "reference_price_usd": {
-     "quote": "On December 29, 2026, the last reported sale price of our ordinary shares on Nasdaq was $0.48 per share.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1864055/000149315226058860/form424b5.htm"
-    }
-   },
-   "links": {
-    "edgar": "https://www.sec.gov/Archives/edgar/data/1864055/000149315226058860/form424b5.htm",
-    "index": "https://www.sec.gov/Archives/edgar/data/1864055/000149315226058860/0001493152-26-058860-index.htm"
-   },
-   "company_from_filing": null,
-   "company": "Abits Group Inc",
-   "ticker": "ABTS",
-   "accession": "0001493152-26-058860",
-   "cik": 1864055,
-   "filed": "2026-12-30",
-   "form_name": "Prospectus supplement (offering)",
-   "source": "SEC EDGAR",
-   "metrics": {
-    "implied_shares_at_reference": 17916667
-   },
-   "summary": "At-the-market program for up to $8.60M; reference price $0.48.",
-   "status": "ATM · takedown"
-  },
-  {
    "form": "424B3",
    "mechanism": "Resale Registration",
    "tags": [
@@ -300,45 +403,6 @@
     "Resale"
    ],
    "facts": {
-    "resale_shares": 3125752,
-    "shares_outstanding": 20275991,
-    "shares_outstanding_asof": "2026-09-30"
-   },
-   "evidence": {
-    "resale_shares": {
-     "quote": "Up to 3,125,752 Shares of Common Stock Offered by the Selling Stockholders This prospectus supplement updates and supplements the information contained in the prospectus dated December 30, 2025 (as may be supplemented or amended from time to time, the “Prospectus”), which forms part of our registration statement on Form S-1 (File No.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1471727/000149315226058842/form424b3.htm"
-    },
-    "shares_outstanding": {
-     "quote": "4.27 | | | $ | 6.60 | | Third Quarter | | $ | 11.97 | | | $ | 5.44 | | Fourth Quarter | | $ | 5.44 | | | $ | 1.35 | Holders of Common Stock As of September 30, 2026, we had 20,275,991 shares of our common stock issued and outstanding, with 363 record holders of our common stock.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1471727/000149315226058842/form424b3.htm"
-    }
-   },
-   "links": {
-    "edgar": "https://www.sec.gov/Archives/edgar/data/1471727/000149315226058842/form424b3.htm",
-    "index": "https://www.sec.gov/Archives/edgar/data/1471727/000149315226058842/0001493152-26-058842-index.htm"
-   },
-   "company_from_filing": null,
-   "company": "SRX Global Inc.",
-   "ticker": "SRXH",
-   "accession": "0001493152-26-058842",
-   "cik": 1471727,
-   "filed": "2026-12-30",
-   "form_name": "Resale prospectus / supplement",
-   "source": "SEC EDGAR",
-   "metrics": {
-    "overhang_pct": 15.4
-   },
-   "summary": "3.13M shares registered; 20.28M shares outstanding.",
-   "status": "Resale Registration"
-  },
-  {
-   "form": "424B3",
-   "mechanism": "Resale Registration",
-   "tags": [
-    "Resale"
-   ],
-   "facts": {
     "resale_shares": 30635312,
     "shares_outstanding": 33613214,
     "shares_outstanding_asof": "2026-12-23"
@@ -370,30 +434,6 @@
    },
    "summary": "30.64M shares registered; 33.61M shares outstanding.",
    "status": "Resale Registration"
-  },
-  {
-   "form": "S-3",
-   "mechanism": "Shelf Registration",
-   "tags": [
-    "Shelf"
-   ],
-   "facts": {},
-   "evidence": {},
-   "links": {
-    "edgar": "https://www.sec.gov/Archives/edgar/data/1825088/000162828026081435/forms-3seriesbpreferred.htm",
-    "index": "https://www.sec.gov/Archives/edgar/data/1825088/000162828026081435/0001628280-26-081435-index.htm"
-   },
-   "company_from_filing": null,
-   "company": "Dream Finders Homes, Inc.",
-   "ticker": "DFH",
-   "accession": "0001628280-26-081435",
-   "cik": 1825088,
-   "filed": "2026-12-29",
-   "form_name": "Shelf registration statement",
-   "source": "SEC EDGAR",
-   "metrics": {},
-   "summary": "Key figures are not stated in the filing extract; see the EDGAR source for details.",
-   "status": "Shelf registration"
   },
   {
    "form": "424B5",
